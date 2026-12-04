@@ -1652,6 +1652,7 @@
                 btn.className = "btn btn-danger fw-bold w-100";
                 btn.disabled = false;
                 showToast("Gate camera active.", "success");
+                startQrFrameLoop();
 
             } catch (err) {
                 console.error("Camera access error:", err);
@@ -1663,7 +1664,9 @@
             }
         }
 
+
         function stopNativeCamera() {
+            stopQrFrameLoop();
             if (mediaStream) {
                 mediaStream.getTracks().forEach(track => track.stop());
                 mediaStream = null;
@@ -1680,10 +1683,14 @@
                 btn.className = "btn btn-primary fw-bold w-100";
             }
         }
-        function startQrFrameLoop() {
-  stopQrFrameLoop();
-  if (typeof qrScanTimer !== "undefined" && qrScanTimer) {
+         let qrScanTimer = null;
+let lastScannedCode = "";
+let lastScanTime = 0;
+
+function startQrFrameLoop() {
+  if (qrScanTimer) {
     clearInterval(qrScanTimer);
+    qrScanTimer = null;
   }
   qrScanTimer = setInterval(async () => {
     const videoEl = document.getElementById("gate-video-stream");
@@ -1725,15 +1732,13 @@
         if (normalized !== lastScannedCode || now - lastScanTime > 2500) {
           lastScannedCode = normalized;
           lastScanTime = now;
-          const inputEl = document.getElementById("gate-hash-input") || document.getElementById("gate-pass-input");
+          const inputEl = document.getElementById("manual-hash-input");
           if (inputEl) inputEl.value = normalized;
           if (typeof showToast === "function") {
             showToast(`Scanned QR: ${normalized}`, "info");
           }
-          if (typeof verifyPassCode === "function") {
-            await verifyPassCode(normalized);
-          } else if (typeof verifyGatePass === "function") {
-            await verifyGatePass(normalized);
+          if (typeof verifyManualHash === "function") {
+            await verifyManualHash();
           }
         }
       }
@@ -1744,12 +1749,12 @@
 }
 
 function stopQrFrameLoop() {
-  if (typeof qrScanTimer !== "undefined" && qrScanTimer) {
+  if (qrScanTimer) {
     clearInterval(qrScanTimer);
     qrScanTimer = null;
   }
 }
-
+      
         function verifyManualHash() {
             const hash = document.getElementById('manual-hash-input').value.trim().toUpperCase();
             if (!hash) {
