@@ -1644,6 +1644,7 @@
                 });
 
                 videoEl.srcObject = mediaStream;
+                await videoEl.play();
                 videoEl.classList.remove('d-none');
                 placeholder.classList.add('d-none');
 
