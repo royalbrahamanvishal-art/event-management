@@ -1,1815 +1,910 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EventSphere Platform - GGI</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventSphere • GGI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --es-primary: #5d52d2;
+      --es-primary-dark: #493ec0;
+      --es-brand: #0055a5;
+      --es-bg: #f3f2fe;
+      --es-text: #1e2338;
+      --es-muted: #64748b;
+      --es-border: #e2e8f0;
+    }
 
-    <!-- Bootstrap 5.3 CSS & Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    
-    <!-- FontAwesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+    * {
+      box-sizing: border-box;
+    }
 
-    <!-- QR Code Generator -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    body {
+      margin: 0;
+      background: var(--es-bg);
+      color: var(--es-text);
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-    <style>
-        :root {
-            --ggi-bg-soft: #EAE8FE;
-            --ggi-bg-soft-end: #F5F4FE;
-            --ggi-purple: #5D52D2;
-            --ggi-purple-hover: #4B41BD;
-            --ggi-blue-text: #0055A5;
-            --ggi-red-naac: #E31B23;
-            --ggi-input-bg: #F8F9FD;
-            --ggi-text-dark: #1E2338;
-            --ggi-card-border: #E2E8F0;
-        }
+    .app-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px;
+    }
 
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            min-height: 100vh;
-            background: linear-gradient(180deg, var(--ggi-bg-soft) 0%, var(--ggi-bg-soft-end) 100%);
-            transition: background-color 0.3s ease, color 0.3s ease;
-            color: var(--ggi-text-dark);
-        }
+    .es-card {
+      background: #ffffff;
+      border: 1px solid var(--es-border);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(30, 35, 56, 0.06);
+    }
 
-        [data-bs-theme="dark"] body {
-            background: #0f121d !important;
-            color: #f1f5f9;
-        }
+    .brand-title {
+      color: var(--es-brand);
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
 
-        [data-bs-theme="dark"] .bg-white {
-            background-color: #1a1e2e !important;
-            color: #f1f5f9 !important;
-            border-color: #2e354f !important;
-        }
+    .btn-es {
+      background: var(--es-primary);
+      border-color: var(--es-primary);
+      color: #ffffff;
+    }
 
-        [data-bs-theme="dark"] .text-ggi-dark {
-            color: #f1f5f9 !important;
-        }
+    .btn-es:hover,
+    .btn-es:focus {
+      background: var(--es-primary-dark);
+      border-color: var(--es-primary-dark);
+      color: #ffffff;
+    }
 
-        [data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select {
-            background-color: #24293e !important;
-            border-color: #333a56 !important;
-            color: #ffffff !important;
-        }
+    .nav-pills-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
 
-        .btn-ggi-purple {
-            background-color: var(--ggi-purple);
-            color: #ffffff;
-            border: none;
-            transition: all 0.2s ease;
-        }
+    @media (max-width: 576px) {
+      .nav-pills-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
 
-        .btn-ggi-purple:hover, .btn-ggi-purple:focus {
-            background-color: var(--ggi-purple-hover);
-            color: #ffffff;
-            transform: translateY(-1px);
-        }
+    .camera-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
 
-        .bg-ggi-purple {
-            background-color: var(--ggi-purple) !important;
-        }
+    .camera-box video {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      display: block;
+    }
 
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
+    .cert-preview {
+      border: 2px solid #5d52d2;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #f8f7ff 100%);
+      padding: 18px;
+    }
 
-        .auth-card {
-            border-radius: 28px;
-            box-shadow: 0 12px 35px rgba(93, 82, 210, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-        }
-
-        .input-group-custom {
-            position: relative;
-        }
-
-        .input-group-custom i.left-icon {
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--ggi-purple);
-            z-index: 5;
-            font-size: 0.95rem;
-        }
-
-        .input-group-custom .form-control {
-            padding-left: 46px;
-            padding-right: 46px;
-            height: 50px;
-            border-radius: 14px !important;
-            background-color: var(--ggi-input-bg);
-            border: 1px solid var(--ggi-card-border);
-            font-size: 0.925rem;
-        }
-
-        .input-group-custom .form-control:focus {
-            border-color: var(--ggi-purple);
-            box-shadow: 0 0 0 0.25rem rgba(93, 82, 210, 0.15);
-        }
-
-        .input-group-custom .toggle-eye {
-            position: absolute;
-            right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #a0aec0;
-            z-index: 5;
-            cursor: pointer;
-            background: none;
-            border: none;
-        }
-
-        .input-group-custom .toggle-eye:hover {
-            color: var(--ggi-purple);
-        }
-
-        .auth-outline-btn {
-            height: 48px;
-            border-radius: 14px;
-            border: 1px solid #d1d5db;
-            color: var(--ggi-text-dark);
-            font-weight: 600;
-            font-size: 0.875rem;
-            background: #ffffff;
-            transition: all 0.2s;
-        }
-
-        .auth-outline-btn:hover {
-            background-color: #f8fafc;
-            border-color: #94a3b8;
-        }
-
-        .cert-canvas-container {
-            max-width: 100%;
-            overflow-x: auto;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        .cert-canvas-container canvas {
-            width: 100%;
-            max-width: 800px;
-            height: auto;
-            border-radius: 12px;
-        }
-
-        #template-editor-canvas {
-            width: 100%;
-            max-width: 720px;
-            height: auto;
-            border-radius: 12px;
-            border: 2px dashed var(--ggi-purple);
-            cursor: grab;
-            touch-action: none;
-        }
-
-        #template-editor-canvas:active {
-            cursor: grabbing;
-        }
-
-        .ggi-banner-card {
-            background: #ffffff;
-            border-radius: 20px;
-            border: 1px solid #E2E8F0;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-            padding: 12px 20px;
-        }
-
-        .google-custom-btn {
-            background-color: #ffffff;
-            border: 1px solid #dadce0;
-            color: #3c4043;
-            font-weight: 600;
-            border-radius: 12px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            width: 100%;
-            transition: all 0.2s ease;
-        }
-
-        .google-custom-btn:hover {
-            background-color: #f8f9fa;
-            border-color: #d2e3fc;
-            box-shadow: 0 1px 3px rgba(60,64,67,0.15);
-        }
-
-        .account-chip {
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 12px 16px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .account-chip:hover {
-            background-color: #f8fafc;
-            border-color: var(--ggi-purple);
-            transform: translateY(-1px);
-        }
-    </style>
+    #toast-area {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      left: 14px;
+      max-width: 460px;
+      margin-left: auto;
+      z-index: 9999;
+    }
+  </style>
 </head>
-<body class="d-flex flex-column justify-content-between min-vh-100 antialiased">
+<body>
+  <div id="toast-area"></div>
 
-    <!-- Toast Notification Holder -->
-    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
-        <div id="liveToast" class="toast align-items-center text-white bg-primary border-0 rounded-4 shadow" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="d-flex">
-                <div class="toast-body font-semibold text-sm" id="toastMessage">
-                    Welcome to EventSphere Platform
-                </div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="es-card p-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <div class="fw-bold px-2 py-1 rounded-3 text-white" style="background: var(--es-primary);">ES</div>
+        <div>
+          <div class="brand-title fs-5 lh-1">EventSphere • GGI</div>
+          <div class="small text-muted mt-1">BCA / Computer Applications • Drive: brahamanriyanpandey98@gmail.com</div>
         </div>
+      </div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span id="sync-badge" class="badge bg-secondary rounded-pill px-3 py-2">Local Mode</span>
+        <button class="btn btn-sm btn-outline-primary" onclick="pullFromDrive(true)">Sync</button>
+        <button class="btn btn-sm btn-outline-secondary" onclick="openSyncSettings()">Sync URL</button>
+      </div>
+    </header>
+
+    <!-- Login Screen -->
+    <section id="login-view" class="es-card p-4">
+      <div class="text-center mb-4">
+        <h4 class="fw-bold mb-1">Sign In to EventSphere</h4>
+        <div class="text-muted small">Synced with Google Drive (brahamanriyanpandey98@gmail.com)</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email or Name</label>
+        <input id="login-identity" type="text" class="form-control" placeholder="Enter email or student name" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Department</label>
+        <select id="login-dept" class="form-select">
+          <option value="BCA / Computer Applications" selected>BCA / Computer Applications</option>
+          <option value="B.Tech CSE / IT">B.Tech CSE / IT</option>
+          <option value="ECE / Electrical">ECE / Electrical</option>
+          <option value="Mechanical Engineering">Mechanical Engineering</option>
+          <option value="BBA / MBA Management">BBA / MBA Management</option>
+          <option value="Pharmacy / Sciences">Pharmacy / Sciences</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password (optional)</label>
+        <input id="login-password" type="password" class="form-control" placeholder="Optional" />
+      </div>
+
+      <div class="d-grid gap-2">
+        <button class="btn btn-es fw-bold py-2" onclick="signInUser()">Continue</button>
+        <button class="btn btn-outline-secondary py-2" onclick="signInAdmin()">Admin Sign In (brahamanriyanpandey98@gmail.com)</button>
+      </div>
+    </section>
+
+    <!-- Main App Screen -->
+    <main id="app-view" class="d-none">
+      <!-- User Session Card -->
+      <div class="es-card p-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+          <div id="session-name" class="fw-bold">Welcome</div>
+          <div id="session-meta" class="small text-muted"></div>
+        </div>
+        <button class="btn btn-sm btn-outline-danger" onclick="logoutUser()">Logout</button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="nav-pills-row mb-3">
+        <button id="nav-events" class="btn btn-es fw-semibold" onclick="setActiveTab('events')">
+          Events (<span id="badge-events">0</span>)
+        </button>
+        <button id="nav-passes" class="btn btn-outline-primary fw-semibold" onclick="setActiveTab('passes')">
+          Passes (<span id="badge-passes">0</span>)
+        </button>
+        <button id="nav-certs" class="btn btn-outline-primary fw-semibold" onclick="setActiveTab('certs')">
+          Certificates (<span id="badge-certs">0</span>)
+        </button>
+        <button id="nav-gate" class="btn btn-outline-primary fw-semibold" onclick="setActiveTab('gate')">
+          Gate Pass
+        </button>
+      </div>
+
+      <!-- Admin Management Panel -->
+      <section id="admin-panel" class="es-card p-3 mb-3 d-none">
+        <h6 class="fw-bold mb-2">Admin: Publish Event</h6>
+        <div class="row g-2 mb-3">
+          <div class="col-md-5">
+            <input id="new-evt-title" type="text" class="form-control" placeholder="Event Title" />
+          </div>
+          <div class="col-md-4">
+            <input id="new-evt-date" type="date" class="form-control" />
+          </div>
+          <div class="col-md-3">
+            <input id="new-evt-fee" type="number" min="0" class="form-control" placeholder="Fee (0 = Free)" />
+          </div>
+          <div class="col-12">
+            <input id="new-evt-desc" type="text" class="form-control" placeholder="Short event description" />
+          </div>
+          <div class="col-12 d-grid">
+            <button class="btn btn-es fw-semibold" onclick="publishEvent()">Publish Event</button>
+          </div>
+        </div>
+
+        <hr />
+
+        <h6 class="fw-bold mb-2">Admin: Award Certificate</h6>
+        <div class="row g-2">
+          <div class="col-md-4">
+            <input id="cert-match-key" type="text" class="form-control" placeholder="Email, Roll No, or Name" />
+          </div>
+          <div class="col-md-4">
+            <input id="cert-full-name" type="text" class="form-control" placeholder="Student Name on Certificate" />
+          </div>
+          <div class="col-md-4">
+            <select id="cert-position" class="form-select">
+              <option value="1st Place">1st Place</option>
+              <option value="2nd Place">2nd Place</option>
+              <option value="3rd Place">3rd Place</option>
+              <option value="Participant" selected>Participant</option>
+            </select>
+          </div>
+          <div class="col-12 d-grid">
+            <button class="btn btn-success fw-semibold" onclick="awardCertificate()">Award Certificate</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Tab Content -->
+      <section id="tab-panel"></section>
+    </main>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div class="modal fade" id="qrPassModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="qr-modal-heading">Event Pass</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="qr-modal-image" src="" alt="Pass QR Code" class="img-fluid mb-2" style="max-width: 230px;" />
+          <div id="qr-modal-code" class="fw-bold text-primary fs-6"></div>
+          <div id="qr-modal-info" class="text-muted small mt-1"></div>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- MAIN WRAPPER CONTAINER -->
-    <div class="container py-4 flex-grow-1 d-flex flex-column justify-content-start align-items-center">
-
-        <!-- 1. OFFICIAL GGI NAAC GRADE A+ BANNER -->
-        <header class="w-100 max-w-md mb-4" style="max-width: 450px;">
-            <div class="ggi-banner-card user-select-none d-flex align-items-center justify-content-between gap-3">
-                
-                <!-- GGI Logo & Emblem -->
-                <div class="d-flex align-items-center gap-2.5">
-                    <div class="flex-shrink-0" style="width: 50px; height: 50px;">
-                        <svg viewBox="0 0 100 100" class="w-100 h-100">
-                            <defs>
-                                <radialGradient id="ggiBlueGrad" cx="40%" cy="40%" r="60%">
-                                    <stop offset="0%" stop-color="#0066CC"/>
-                                    <stop offset="70%" stop-color="#003B76"/>
-                                    <stop offset="100%" stop-color="#00254D"/>
-                                </radialGradient>
-                            </defs>
-                            <circle cx="50" cy="50" r="48" fill="url(#ggiBlueGrad)"/>
-                            <path d="M 50,12 L 54,38 L 78,22 L 62,46 L 88,50 L 62,54 L 78,78 L 54,62 L 50,88 L 46,62 L 22,78 L 38,54 L 12,50 L 38,46 L 22,22 L 46,38 Z" fill="#FFDB00"/>
-                            <circle cx="50" cy="50" r="3" fill="#003B76"/>
-                        </svg>
-                    </div>
-                    <div class="d-flex flex-column justify-content-center">
-                        <span class="fw-black lh-1" style="font-size: 1.55rem; color: #0055A5; letter-spacing: -0.5px;">GGI</span>
-                        <div class="w-100 my-1" style="height: 1px; background-color: #0055A5; opacity: 0.7;"></div>
-                        <span class="fw-medium text-muted" style="font-size: 0.52rem; line-height: 1;">Sharpening Minds, Brightening Tomorrow.</span>
-                        <span class="fw-bold" style="font-size: 0.62rem; color: #0055A5; line-height: 1.1;">Gulzar Group of Institutions</span>
-                    </div>
-                </div>
-
-                <!-- Vertical Line Divider -->
-                <div class="vr bg-secondary opacity-25" style="height: 40px;"></div>
-
-                <!-- NAAC GRADE A+ Badge -->
-                <div class="d-flex align-items-center gap-1.5">
-                    <div class="d-flex flex-column text-start lh-1">
-                        <span class="fw-black" style="font-size: 1.15rem; color: #0055A5;">NAAC</span>
-                        <span class="fw-bold text-muted" style="font-size: 0.55rem; letter-spacing: 0.5px;">GRADE</span>
-                    </div>
-                    <div class="fw-black lh-1" style="font-size: 2.1rem; color: #E31B23;">
-                        A+
-                    </div>
-                </div>
-
-            </div>
-        </header>
-
-        <!-- PORTAL TITLE HEADER -->
-        <div id="portal-title-block" class="text-center mb-4">
-            <h1 class="fw-extrabold tracking-tight text-ggi-dark m-0" style="font-size: 2.35rem; letter-spacing: -0.5px;">EventSphere</h1>
+  <!-- Sync URL Modal -->
+  <div class="modal fade" id="syncUrlModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Google Drive Sync URL</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
-
-        <!-- AUTHENTICATION CARD CONTAINER -->
-        <main id="auth-container" class="w-100" style="max-width: 440px;">
-            
-            <!-- REGISTER HEADER GRAPHIC -->
-            <div id="register-header-graphic" class="d-none text-center mb-4">
-                <div class="d-inline-flex align-items-center justify-content-center bg-ggi-purple text-white rounded-circle shadow-lg mb-2" style="width: 80px; height: 80px;">
-                    <i class="fa-solid fa-user-plus fa-2x"></i>
-                </div>
-                <h2 class="fw-extrabold text-ggi-dark tracking-tight m-0" style="font-size: 1.75rem;">Student Registration</h2>
-                <p class="text-muted font-medium small m-0 mt-1">Create your student account & set password</p>
-            </div>
-
-            <!-- WHITE CARD -->
-            <div class="bg-white p-4 p-md-5 border auth-card">
-                
-                <!-- 1. LOGIN FORM -->
-                <form id="login-form" class="d-flex flex-column gap-3">
-                    
-                    <!-- Universal Google Auth Trigger -->
-                    <button type="button" onclick="triggerGoogleAccountSheet()" class="google-custom-btn shadow-sm">
-                        <svg width="20" height="20" viewBox="0 0 48 48">
-                            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                        </svg>
-                        Sign in with Google
-                    </button>
-
-                    <div class="d-flex align-items-center gap-2 my-1">
-                        <hr class="flex-grow-1 m-0 text-muted opacity-25">
-                        <span class="text-muted extra-small" style="font-size: 0.75rem;">or sign in with password</span>
-                        <hr class="flex-grow-1 m-0 text-muted opacity-25">
-                    </div>
-
-                    <div>
-                        <label class="form-label font-semibold text-ggi-dark small mb-1">Email</label>
-                        <div class="input-group-custom">
-                            <i class="fa-regular fa-envelope left-icon"></i>
-                            <input type="email" id="login-email" class="form-control" placeholder="Enter email address" required>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="form-label font-semibold text-ggi-dark small mb-1">Password</label>
-                        <div class="input-group-custom">
-                            <i class="fa-solid fa-lock left-icon"></i>
-                            <input type="password" id="login-password" class="form-control" placeholder="Enter password" required>
-                            <button type="button" class="toggle-eye" onclick="togglePass('login-password', 'eye-login')">
-                                <i id="eye-login" class="fa-regular fa-eye-slash"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn btn-ggi-purple fw-bold py-3 mt-2 shadow-sm rounded-3">
-                        Sign In
-                    </button>
-
-                    <button type="button" onclick="showToast('Student feedback portal connected.', 'info')" class="btn auth-outline-btn d-flex align-items-center justify-content-center gap-2">
-                        <i class="fa-regular fa-comment-dots text-ggi-purple"></i> Submit Student Feedback
-                    </button>
-
-                    <button type="button" onclick="showToast('GGI Connect Security & Privacy Policy 2026.', 'info')" class="btn auth-outline-btn d-flex align-items-center justify-content-center gap-2">
-                        <i class="fa-solid fa-shield-halved text-ggi-purple"></i> Privacy Policy
-                    </button>
-                </form>
-
-                <!-- 2. STUDENT REGISTRATION FORM WITH CUSTOM PASSWORD -->
-                <form id="register-form" class="d-flex flex-column gap-3 d-none">
-                    
-                    <button type="button" onclick="triggerGoogleAccountSheet()" class="google-custom-btn shadow-sm">
-                        <svg width="20" height="20" viewBox="0 0 48 48">
-                            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                        </svg>
-                        Sign up with Google
-                    </button>
-
-                    <div class="d-flex align-items-center gap-2 my-1">
-                        <hr class="flex-grow-1 m-0 text-muted opacity-25">
-                        <span class="text-muted extra-small" style="font-size: 0.75rem;">or register with password</span>
-                        <hr class="flex-grow-1 m-0 text-muted opacity-25">
-                    </div>
-
-                    <div>
-                        <label class="form-label font-semibold text-ggi-dark small mb-1">Email Address</label>
-                        <div class="input-group-custom">
-                            <i class="fa-regular fa-envelope left-icon"></i>
-                            <input type="email" id="reg-email" class="form-control" placeholder="Enter college email" required>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="form-label font-semibold text-ggi-dark small mb-1">Create Password</label>
-                        <div class="input-group-custom">
-                            <i class="fa-solid fa-lock left-icon"></i>
-                            <input type="password" id="reg-password" class="form-control" placeholder="Create new password" required>
-                            <button type="button" class="toggle-eye" onclick="togglePass('reg-password', 'eye-reg-1')">
-                                <i id="eye-reg-1" class="fa-regular fa-eye-slash"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="form-label font-semibold text-ggi-dark small mb-1">Confirm Password</label>
-                        <div class="input-group-custom">
-                            <i class="fa-solid fa-lock left-icon"></i>
-                            <input type="password" id="reg-confirm-password" class="form-control" placeholder="Confirm password" required>
-                            <button type="button" class="toggle-eye" onclick="togglePass('reg-confirm-password', 'eye-reg-2')">
-                                <i id="eye-reg-2" class="fa-regular fa-eye-slash"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn btn-ggi-purple fw-bold py-3 mt-2 shadow-sm rounded-3">
-                        Create Student Account
-                    </button>
-                </form>
-
-            </div>
-
-            <!-- FOOTER SWITCHERS BELOW CARD -->
-            <div class="text-center mt-4 d-flex flex-column gap-3">
-                <div id="forgot-pass-wrapper">
-                    <button type="button" onclick="showToast('Password reset link sent to your email.', 'info')" class="btn btn-link text-decoration-none text-ggi-purple font-semibold p-0 small">
-                        Forgot Password?
-                    </button>
-                </div>
-
-                <div id="auth-divider" class="d-flex align-items-center justify-content-center gap-3 max-w-xs mx-auto w-75">
-                    <hr class="flex-grow-1 m-0 text-muted opacity-25">
-                    <span class="text-muted small">or</span>
-                    <hr class="flex-grow-1 m-0 text-muted opacity-25">
-                </div>
-
-                <div>
-                    <button type="button" id="auth-switch-btn" onclick="toggleAuthView()" class="btn btn-link text-decoration-none text-ggi-purple fw-bold p-0 small">
-                        Don't have an account? Register
-                    </button>
-                </div>
-            </div>
-
-        </main>
-
-        <!-- DASHBOARD CONTAINER -->
-        <main id="dashboard-container" class="w-100 max-w-5xl d-none my-2" style="max-width: 960px;">
-            
-            <!-- TOP BAR -->
-            <div class="bg-white rounded-4 p-3 mb-4 shadow-sm border d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="flex-shrink-0" style="width: 48px; height: 48px;">
-                        <svg viewBox="0 0 100 100" class="w-100 h-100">
-                            <defs>
-                                <radialGradient id="ggiBlueGrad2" cx="40%" cy="40%" r="60%">
-                                    <stop offset="0%" stop-color="#0066CC"/>
-                                    <stop offset="70%" stop-color="#003B76"/>
-                                    <stop offset="100%" stop-color="#00254D"/>
-                                </radialGradient>
-                            </defs>
-                            <circle cx="50" cy="50" r="48" fill="url(#ggiBlueGrad2)"/>
-                            <path d="M 50,12 L 54,38 L 78,22 L 62,46 L 88,50 L 62,54 L 78,78 L 54,62 L 50,88 L 46,62 L 22,78 L 38,54 L 12,50 L 38,46 L 22,22 L 46,38 Z" fill="#FFDB00"/>
-                            <circle cx="50" cy="50" r="3" fill="#003B76"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="fw-bold h6 text-ggi-dark m-0" id="dash-user-name">Welcome Student</h2>
-                        <span class="text-muted small" id="dash-user-role">Student Account</span>
-                    </div>
-                </div>
-
-                <div class="d-flex align-items-center gap-2">
-                    <button onclick="toggleDarkLight()" class="btn btn-light rounded-circle shadow-sm border" title="Toggle Light/Dark Theme">
-                        <i id="theme-icon" class="fa-solid fa-moon"></i>
-                    </button>
-
-                    <button id="admin-panel-btn" onclick="openAdminPanel()" class="btn btn-danger btn-sm fw-bold rounded-3 shadow-sm d-none">
-                        <i class="fa-solid fa-bars-staggered me-1"></i> Admin Panel
-                    </button>
-
-                    <button onclick="logout()" class="btn btn-outline-secondary btn-sm fw-bold rounded-3">
-                        <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
-                    </button>
-                </div>
-            </div>
-
-            <!-- DASHBOARD TABS -->
-            <ul class="nav nav-pills nav-fill mb-4 bg-white p-1.5 rounded-4 border shadow-sm" id="pills-tab" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active fw-bold py-2.5 rounded-3" id="tab-events-btn" onclick="switchDashboardTab('events')">
-                        <i class="fa-solid fa-calendar-days me-1.5"></i> Events
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link fw-bold py-2.5 text-secondary rounded-3" id="tab-tickets-btn" onclick="switchDashboardTab('tickets')">
-                        <i class="fa-solid fa-ticket me-1.5"></i> <span id="lbl-tickets-tab">My Tickets & Passes</span>
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link fw-bold py-2.5 text-secondary rounded-3" id="tab-certs-btn" onclick="switchDashboardTab('certs')">
-                        <i class="fa-solid fa-award me-1.5"></i> <span id="lbl-certs-tab">My Certificates</span>
-                    </button>
-                </li>
-                <li class="nav-item d-none" id="tab-scanner-item" role="presentation">
-                    <button class="nav-link fw-bold py-2.5 text-danger rounded-3" id="tab-scanner-btn" onclick="switchDashboardTab('scanner')">
-                        <i class="fa-solid fa-qrcode me-1.5"></i> Gate Validator
-                    </button>
-                </li>
-            </ul>
-
-            <!-- TAB 1: EVENTS CATALOG -->
-            <div id="tab-events-content" class="row g-4">
-                <!-- Dynamic Events Rendered Here -->
-            </div>
-
-            <!-- TAB 2: MY TICKETS -->
-            <div id="tab-tickets-content" class="row g-4 d-none">
-                <!-- Dynamic Tickets Rendered Here -->
-            </div>
-
-            <!-- TAB 3: MY CERTIFICATES & AWARDS -->
-            <div id="tab-certs-content" class="d-flex flex-column align-items-center gap-4 d-none">
-                <div id="certs-list-wrapper" class="w-100 d-flex flex-column gap-4">
-                    <!-- Targeted Certificates Rendered Here -->
-                </div>
-            </div>
-
-            <!-- TAB 4: GATE VALIDATOR SCANNER (ADMIN ONLY) -->
-            <div id="tab-scanner-content" class="d-none">
-                <div class="row g-4">
-                    <div class="col-md-6">
-                        <div class="bg-white p-4 rounded-4 border shadow-sm h-100 text-center">
-                            <h5 class="fw-bold text-ggi-dark mb-3 text-start"><i class="fa-solid fa-camera me-2 text-primary"></i>Live Camera QR Scanner</h5>
-                            
-                            <!-- Native Video Feed Container -->
-                            <div class="position-relative w-100 bg-black rounded-3 overflow-hidden mb-3 d-flex align-items-center justify-content-center" style="min-height: 260px;">
-                                <video id="gate-video-stream" autoplay playsinline muted class="w-100 h-100 object-fit-cover d-none"></video>
-                                <div id="camera-placeholder" class="text-muted small p-4">
-                                    <i class="fa-solid fa-video-slash fa-2x mb-2 d-block text-secondary"></i>
-                                    Camera is currently stopped. Click below to initialize.
-                                </div>
-                            </div>
-                            
-                            <button id="camera-toggle-btn" onclick="toggleNativeCamera()" class="btn btn-primary fw-bold w-100">
-                                Start Gate Camera
-                            </button>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="bg-white p-4 rounded-4 border shadow-sm h-100">
-                            <h5 class="fw-bold text-ggi-dark mb-3"><i class="fa-solid fa-keyboard me-2 text-danger"></i>Manual Hash Verifier</h5>
-                            <div class="mb-3">
-                                <label class="form-label small fw-bold text-muted">Enter Pass Hash Code</label>
-                                <input type="text" id="manual-hash-input" placeholder="e.g. TICK-AB12CD" class="form-control form-control-lg text-uppercase font-monospace">
-                            </div>
-                            <button onclick="verifyManualHash()" class="btn btn-danger fw-bold py-2.5 w-100">
-                                Verify & Admit Pass
-                            </button>
-                            <div id="hash-result-box" class="mt-4 p-3 rounded-3 border d-none">
-                                <!-- Hash Output -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </main>
-
+        <div class="modal-body">
+          <p class="small text-muted">
+            Paste your deployed Google Apps Script Web App URL (<code>https://script.google.com/macros/s/.../exec</code>) to sync data across devices.
+          </p>
+          <input id="sync-url-input" type="url" class="form-control mb-3" placeholder="https://script.google.com/macros/s/.../exec" />
+          <div class="d-flex justify-content-end gap-2">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button class="btn btn-es fw-semibold" onclick="saveSyncUrl()">Save &amp; Sync</button>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- UNIVERSAL GOOGLE ACCOUNT SELECTOR MODAL -->
-    <div class="modal fade" id="googleSheetModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-sm">
-            <div class="modal-content rounded-4 border-0 p-3 shadow-lg">
-                <div class="text-center mb-3">
-                    <svg width="32" height="32" viewBox="0 0 48 48" class="mb-2">
-                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                    </svg>
-                    <h6 class="fw-bold text-dark m-0">Sign in with Google</h6>
-                    <p class="text-muted extra-small m-0" style="font-size: 0.75rem;">Choose an account to continue to EventSphere</p>
-                </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script>
+    const DEFAULT_DRIVE_SYNC_URL = "";
+    const DRIVE_OWNER_ACCOUNT = "brahamanriyanpandey98@gmail.com";
+    const ADMIN_EMAIL = "brahamanriyanpandey98@gmail.com";
 
-                <div class="d-flex flex-column gap-2 mb-3">
-                    <div onclick="selectGoogleAccount('royalbrahamanvishal@gmail.com', 'Vishal Pandey')" class="account-chip d-flex align-items-center gap-2.5">
-                        <div class="bg-primary text-white rounded-circle fw-bold d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">V</div>
-                        <div class="text-start lh-1 overflow-hidden">
-                            <div class="fw-bold text-dark small text-truncate">Vishal Pandey</div>
-                            <div class="text-muted extra-small text-truncate" style="font-size: 0.7rem;">royalbrahamanvishal@gmail.com</div>
-                        </div>
-                    </div>
+    const STORAGE_KEYS = {
+      user: "es_v2_user",
+      events: "es_v2_events",
+      passes: "es_v2_passes",
+      certs: "es_v2_certs",
+      syncUrl: "es_v2_sync_url"
+    };
 
-                    <div onclick="selectGoogleAccount('brahamanriyanpandey98@gmail.com', 'Master Admin Riyan')" class="account-chip d-flex align-items-center gap-2.5">
-                        <div class="bg-danger text-white rounded-circle fw-bold d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">R</div>
-                        <div class="text-start lh-1 overflow-hidden">
-                            <div class="fw-bold text-dark small text-truncate">Master Admin Riyan</div>
-                            <div class="text-muted extra-small text-truncate" style="font-size: 0.7rem;">brahamanriyanpandey98@gmail.com</div>
-                        </div>
-                    </div>
-                </div>
+    let currentUser = loadJson(STORAGE_KEYS.user, null);
+    let eventsList = loadJson(STORAGE_KEYS.events, []);
+    let passesList = loadJson(STORAGE_KEYS.passes, []);
+    let certsList = loadJson(STORAGE_KEYS.certs, []);
+    let currentTab = "events";
+    let cameraStream = null;
+    let qrScanTimer = null;
+    let lastScannedCode = "";
+    let lastScanTime = 0;
 
-                <div class="border-top pt-2">
-                    <label class="form-label extra-small fw-bold text-muted mb-1" style="font-size: 0.725rem;">Or enter custom Gmail address:</label>
-                    <div class="input-group input-group-sm mb-2">
-                        <input type="email" id="custom-google-email" class="form-control" placeholder="user@gmail.com">
-                        <button onclick="selectCustomGoogleAccount()" class="btn btn-primary fw-bold">Sign In</button>
-                    </div>
-                </div>
+    function getDriveSyncUrl() {
+      const saved = localStorage.getItem(STORAGE_KEYS.syncUrl);
+      return (saved && saved.trim()) ? saved.trim() : DEFAULT_DRIVE_SYNC_URL.trim();
+    }
 
-                <button type="button" class="btn btn-sm btn-light w-100 fw-bold mt-1 text-muted" data-bs-dismiss="modal">Cancel</button>
-            </div>
-        </div>
-    </div>
+    function openSyncSettings() {
+      document.getElementById("sync-url-input").value = getDriveSyncUrl();
+      new bootstrap.Modal(document.getElementById("syncUrlModal")).show();
+    }
 
-    <!-- LEFT-SIDE MASTER ADMIN OFFCANVAS DRAWER -->
-    <div class="offcanvas offcanvas-start rounded-end-4 shadow-lg border-0" tabindex="-1" id="adminDrawer" style="width: 420px;">
-        <div class="offcanvas-header bg-ggi-purple text-white p-4">
-            <h5 class="offcanvas-title fw-bold d-flex align-items-center gap-2">
-                <i class="fa-solid fa-shield-halved"></i> Master Admin Control
-            </h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body p-4 d-flex flex-column gap-4">
-            
-            <!-- Publish Event -->
-            <div class="bg-light p-3 rounded-4 border">
-                <h6 class="fw-bold text-muted text-uppercase mb-3" style="font-size: 0.75rem;">Publish New Event</h6>
-                <div class="d-flex flex-column gap-2">
-                    <input type="text" id="adm-evt-title" placeholder="Event Title" class="form-control form-control-sm">
-                    <textarea id="adm-evt-desc" placeholder="Event Description" class="form-control form-control-sm" rows="2"></textarea>
-                    <div class="row g-2">
-                        <div class="col-6"><input type="date" id="adm-evt-date" class="form-control form-control-sm"></div>
-                        <div class="col-6"><input type="number" id="adm-evt-fee" placeholder="Fee (INR)" class="form-control form-control-sm"></div>
-                    </div>
-                    <input type="text" id="adm-evt-upi" placeholder="UPI ID (e.g. ggi@upi)" class="form-control form-control-sm">
-                    <button onclick="adminPublishEvent()" class="btn btn-ggi-purple btn-sm fw-bold mt-1">Publish Event</button>
-                </div>
-            </div>
+    function saveSyncUrl() {
+      const url = document.getElementById("sync-url-input").value.trim();
+      if (url && !url.startsWith("https://")) {
+        notify("Sync URL must start with https://", "error");
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.syncUrl, url);
+      const modalEl = document.getElementById("syncUrlModal");
+      bootstrap.Modal.getInstance(modalEl)?.hide();
+      notify(url ? "Google Drive Sync URL saved." : "Cleared Sync URL; switched to Local Mode.", "success");
+      pullFromDrive(Boolean(url));
+    }
 
-            <!-- Target Award Certificate Issuer -->
-            <div class="bg-light p-3 rounded-4 border">
-                <h6 class="fw-bold text-muted text-uppercase mb-3" style="font-size: 0.75rem;">Issue Targeted Award Certificate</h6>
-                <div class="d-flex flex-column gap-2">
-                    <input type="email" id="adm-cert-email" placeholder="Recipient Student Email / Roll" class="form-control form-control-sm">
-                    <input type="text" id="adm-cert-student-name" placeholder="Student Full Name (e.g. Vishal Pandey)" class="form-control form-control-sm">
-                    <select id="adm-cert-rank" class="form-select form-select-sm">
-                        <option value="1st Place">1st Place (Winner)</option>
-                        <option value="2nd Place">2nd Place (1st Runner-Up)</option>
-                        <option value="3rd Place">3rd Place (2nd Runner-Up)</option>
-                        <option value="Participant">Participant</option>
-                    </select>
-                    <input type="text" id="adm-cert-date" placeholder="Date (e.g. 05 Dec 2026)" class="form-control form-control-sm">
-                    <input type="text" id="adm-cert-sig-text" placeholder="Signature / Authority Name (e.g. HOD / Coordinator)" class="form-control form-control-sm">
-                    <div>
-                        <label class="form-label small font-semibold text-muted mb-1">Signature Image (Optional)</label>
-                        <input type="file" id="adm-cert-sig-img" accept="image/*" class="form-control form-control-sm">
-                    </div>
-                    <div>
-                        <label class="form-label small font-semibold text-muted mb-1">Upload Certificate Template</label>
-                        <input type="file" id="adm-cert-bg" accept="image/*" class="form-control form-control-sm">
-                    </div>
-                    <button type="button" id="adm-open-editor-btn" onclick="openTemplateEditorFromForm()" class="btn btn-outline-primary btn-sm fw-bold d-none">
-                        <i class="fa-solid fa-pen-to-square me-1"></i> Edit Template & Place Fields
-                    </button>
-                    <button onclick="adminIssueCertificate()" class="btn btn-success btn-sm fw-bold mt-1">Award Certificate</button>
-                </div>
-            </div>
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
 
-            <!-- Reset Database -->
-            <div class="bg-light p-3 rounded-4 border mt-auto">
-                <h6 class="fw-bold text-muted text-uppercase mb-2" style="font-size: 0.75rem;">System Reset</h6>
-                <button onclick="adminResetDatabase()" class="btn btn-outline-danger btn-sm fw-bold w-100">
-                    <i class="fa-solid fa-trash-can me-1"></i> Reset Local Database
-                </button>
-            </div>
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(currentUser));
+      localStorage.setItem(STORAGE_KEYS.events, JSON.stringify(eventsList));
+      localStorage.setItem(STORAGE_KEYS.passes, JSON.stringify(passesList));
+      localStorage.setItem(STORAGE_KEYS.certs, JSON.stringify(certsList));
+      updateBadges();
+    }
 
-        </div>
-    </div>
+    function esc(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-    <!-- INTERACTIVE CERTIFICATE TEMPLATE EDITOR MODAL -->
-    <div class="modal fade" id="templateEditorModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content rounded-4 border-0 p-3 p-md-4 shadow-lg">
-                <div class="modal-header border-0 pb-2">
-                    <div>
-                        <h5 class="fw-bold text-ggi-dark m-0"><i class="fa-solid fa-wand-magic-sparkles me-2 text-ggi-purple"></i>Certificate Template Editor</h5>
-                        <p class="text-muted small m-0">Drag any element on your template to position Name, Winner/Position, Date, or Signature</p>
-                    </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body d-flex flex-column gap-3">
-                    <div class="row g-2 align-items-center bg-light p-2.5 rounded-3 border small">
-                        <div class="col-md-4">
-                            <label class="form-label extra-small fw-bold text-muted mb-1">Active Element to Drag</label>
-                            <select id="editor-active-field" class="form-select form-select-sm" onchange="syncEditorControls()">
-                                <option value="name">Student Name</option>
-                                <option value="rank">Winner / Position</option>
-                                <option value="date">Date</option>
-                                <option value="signature">Signature</option>
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label extra-small fw-bold text-muted mb-1">Text Size: <span id="editor-size-val">28</span>px</label>
-                            <input type="range" id="editor-font-size" min="14" max="54" value="28" class="form-range" oninput="updateActiveElementStyle()">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label extra-small fw-bold text-muted mb-1">Text Color</label>
-                            <input type="color" id="editor-text-color" value="#1E2338" class="form-control form-control-color w-100" oninput="updateActiveElementStyle()">
-                        </div>
-                    </div>
+    function notify(msg, variant = "info") {
+      const cls = variant === "error" ? "alert-danger" : variant === "success" ? "alert-success" : "alert-primary";
+      document.getElementById("toast-area").innerHTML = `
+        <div class="alert ${cls} alert-dismissible fade show shadow-sm mb-0" role="alert">
+          ${esc(msg)}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>`;
+    }
 
-                    <div class="d-flex justify-content-center overflow-auto">
-                        <canvas id="template-editor-canvas" width="800" height="550"></canvas>
-                    </div>
-                </div>
-                <div class="modal-footer border-0 pt-0 justify-content-between">
-                    <button type="button" onclick="resetEditorPositions()" class="btn btn-outline-secondary btn-sm fw-bold rounded-3">Reset Positions</button>
-                    <button type="button" onclick="saveEditorLayout()" class="btn btn-ggi-purple fw-bold rounded-3 px-4">Save Placement</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    function setSyncStatus(label, cssClass) {
+      const badge = document.getElementById("sync-badge");
+      badge.textContent = label;
+      badge.className = `badge ${cssClass} rounded-pill px-3 py-2`;
+    }
 
-    <!-- STUDENT METADATA REGISTRATION MODAL -->
-    <div class="modal fade" id="studentDetailModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content rounded-4 border-0 p-3">
-                <div class="modal-header border-0 pb-0">
-                    <h5 class="fw-bold text-ggi-dark m-0">Student Event Pass Registration</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="student-meta-form" class="d-flex flex-column gap-3">
-                        <div>
-                            <label class="form-label small fw-bold text-muted mb-1">Full Name</label>
-                            <input type="text" id="meta-full-name" required class="form-control" placeholder="Enter full name">
-                        </div>
-                        <div>
-                            <label class="form-label small fw-bold text-muted mb-1">Roll Number / Student ID</label>
-                            <input type="text" id="meta-roll-no" required class="form-control" placeholder="e.g. 2104928">
-                        </div>
-                        <div class="row g-2">
-                            <div class="col-6">
-                                <label class="form-label small fw-bold text-muted mb-1">Department</label>
-                                <select id="meta-dept" class="form-select" required>
-                                    <option value="BCA / Computer Applications">BCA / Computer Applications</option>
-                                    <option value="CSE/IT">CSE / IT</option>
-                                    <option value="ECE/EE">ECE / EE</option>
-                                    <option value="Mechanical">Mechanical</option>
-                                    <option value="Pharmacy">Pharmacy</option>
-                                    <option value="Management">Management</option>
-                                </select>
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label small fw-bold text-muted mb-1">Semester / Year</label>
-                                <input type="text" id="meta-sem" required class="form-control" placeholder="e.g. 6th Sem">
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-ggi-purple fw-bold py-2.5 mt-2 rounded-3 w-100">
-                            Proceed to Pass Generation
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- PAYMENT MODAL -->
-    <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-sm">
-            <div class="modal-content rounded-4 border-0 p-3 text-center">
-                <h5 class="fw-bold text-ggi-dark" id="payModalTitle">Complete Event Payment</h5>
-                <p class="text-muted small m-0 mb-2">Scan QR code or pay to UPI address below.</p>
-                <div class="fw-black text-danger display-6 my-1" id="pay-timer">05:00</div>
-                <div class="d-flex justify-content-center my-2">
-                    <div id="pay-qr-box" class="p-2 bg-white rounded-3 border shadow-sm"></div>
-                </div>
-                <p class="fw-bold small text-dark mb-3" id="pay-upi-id">UPI: ggi@upi</p>
-                <button onclick="confirmPaymentAndIssueTicket()" class="btn btn-success fw-bold py-2.5 rounded-3 mb-2 w-100">
-                    I Have Completed Payment
-                </button>
-                <button type="button" class="btn btn-light fw-bold py-2 rounded-3 w-100" data-bs-dismiss="modal">
-                    Cancel
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- TICKET QR MODAL -->
-    <div class="modal fade" id="ticketModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-sm">
-            <div class="modal-content rounded-4 border-0 p-4 text-center">
-                <h5 class="fw-bold text-ggi-dark mb-1" id="ticketModalTitle">Event Gate Pass</h5>
-                <p class="text-muted small mb-3">Show this QR code at the event entry gate.</p>
-                <div class="d-flex justify-content-center mb-3">
-                    <div id="ticket-modal-qr" class="p-3 bg-white rounded-3 border shadow-sm"></div>
-                </div>
-                <span class="badge bg-success font-monospace p-2 mb-3" id="ticket-modal-hash">HASH-00000</span>
-                <button type="button" class="btn btn-ggi-purple fw-bold rounded-3 w-100" data-bs-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- FOOTER COPYRIGHT -->
-    <footer class="text-center py-4 text-muted font-medium" style="font-size: 0.8rem;">
-        &copy; 2026 GGI Ludhiana. All rights reserved.
-    </footer>
-
-    <!-- Bootstrap 5.3 JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- CORE LOGIC & SECURITY SCRIPT -->
-    <script>
-        const MASTER_ADMIN_EMAIL = "brahamanriyanpandey98@gmail.com";
-
-        const defaultEventsList = [];
-
-        let users = JSON.parse(localStorage.getItem('es_users') || '[]');
-        let events = JSON.parse(localStorage.getItem('es_events') || '[]');
-        let tickets = JSON.parse(localStorage.getItem('es_tickets') || '[]');
-        let certificates = JSON.parse(localStorage.getItem('es_certificates') || '[]');
-        let currentUser = JSON.parse(localStorage.getItem('es_current_user') || 'null');
-
-        let activePayTimer = null;
-        let selectedPayEvent = null;
-        let currentAuthMode = 'login';
-        let mediaStream = null;
-        let isCameraActive = false;
-        let pendingRegistrationEventId = null;
-
-        let draftTemplateBg = null;
-        let draftSigImage = null;
-        let draftLayout = getDefaultCertLayout();
-        let draggingElementKey = null;
-
-        function getDefaultCertLayout() {
-            return {
-                name: { x: 400, y: 275, size: 30, color: '#1E2338' },
-                rank: { x: 400, y: 350, size: 20, color: '#0055A5' },
-                date: { x: 200, y: 460, size: 16, color: '#334155' },
-                signature: { x: 600, y: 460, size: 18, color: '#1E2338' }
-            };
-        }
-
-        window.addEventListener('load', function() {
-            if (currentUser) {
-                renderDashboard();
-            } else {
-                renderAuthScreen();
-            }
-            setupCertificateUploadListeners();
-            setupEditorCanvasDragging();
+    async function pushToDrive(payload) {
+      saveLocal();
+      const url = getDriveSyncUrl();
+      if (!url) {
+        setSyncStatus("Local Mode", "bg-secondary");
+        return;
+      }
+      try {
+        setSyncStatus("Syncing...", "bg-info text-dark");
+        const resp = await fetch(url, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ ...payload, driveOwner: DRIVE_OWNER_ACCOUNT })
         });
-
-        function setupCertificateUploadListeners() {
-            const bgInput = document.getElementById('adm-cert-bg');
-            const sigImgInput = document.getElementById('adm-cert-sig-img');
-            const editBtn = document.getElementById('adm-open-editor-btn');
-
-            if (bgInput) {
-                bgInput.addEventListener('change', function(e) {
-                    const file = e.target.files[0];
-                    if (!file) return;
-                    const reader = new FileReader();
-                    reader.onload = function(ev) {
-                        draftTemplateBg = ev.target.result;
-                        draftLayout = getDefaultCertLayout();
-                        if (editBtn) editBtn.classList.remove('d-none');
-                        openTemplateEditorModal();
-                    };
-                    reader.readAsDataURL(file);
-                });
-            }
-
-            if (sigImgInput) {
-                sigImgInput.addEventListener('change', function(e) {
-                    const file = e.target.files[0];
-                    if (!file) {
-                        draftSigImage = null;
-                        return;
-                    }
-                    const reader = new FileReader();
-                    reader.onload = function(ev) {
-                        draftSigImage = ev.target.result;
-                        if (draftTemplateBg) {
-                            renderEditorCanvas();
-                        }
-                    };
-                    reader.readAsDataURL(file);
-                });
-            }
+        const data = await resp.json();
+        if (data && data.ok && data.data) {
+          applyDrivePayload(data.data);
+          setSyncStatus("Drive Synced", "bg-success");
+          if (currentUser) renderCurrentTab();
+        } else {
+          setSyncStatus("Sync Warning", "bg-warning text-dark");
         }
+      } catch (_) {
+        setSyncStatus("Offline Cache", "bg-warning text-dark");
+      }
+    }
 
-        function openTemplateEditorFromForm() {
-            if (!draftTemplateBg) {
-                showToast('Please upload a certificate template image first.', 'error');
-                return;
-            }
-            openTemplateEditorModal();
-        }
-
-        function openTemplateEditorModal() {
-            const modalEl = document.getElementById('templateEditorModal');
-            const modal = new bootstrap.Modal(modalEl);
-            syncEditorControls();
-            modal.show();
-            modalEl.addEventListener('shown.bs.modal', renderEditorCanvas, { once: true });
-            setTimeout(renderEditorCanvas, 150);
-        }
-
-        function getEditorValuesFromInputs() {
-            const email = (document.getElementById('adm-cert-email')?.value || '').trim();
-            const studentName = (document.getElementById('adm-cert-student-name')?.value || '').trim() || (email ? email.split('@')[0] : 'Student Name');
-            const rank = document.getElementById('adm-cert-rank')?.value || 'Participant';
-            const dateVal = (document.getElementById('adm-cert-date')?.value || '').trim();
-            const sigText = (document.getElementById('adm-cert-sig-text')?.value || '').trim();
-            return { studentName, rank, dateVal, sigText };
-        }
-
-        function syncEditorControls() {
-            const key = document.getElementById('editor-active-field')?.value || 'name';
-            const item = draftLayout[key] || { size: 24, color: '#1E2338' };
-            const sizeInput = document.getElementById('editor-font-size');
-            const sizeLabel = document.getElementById('editor-size-val');
-            const colorInput = document.getElementById('editor-text-color');
-            if (sizeInput) sizeInput.value = item.size;
-            if (sizeLabel) sizeLabel.innerText = item.size;
-            if (colorInput) colorInput.value = item.color;
-        }
-
-        function updateActiveElementStyle() {
-            const key = document.getElementById('editor-active-field')?.value || 'name';
-            const size = parseInt(document.getElementById('editor-font-size')?.value || '24', 10);
-            const color = document.getElementById('editor-text-color')?.value || '#1E2338';
-            document.getElementById('editor-size-val').innerText = size;
-            if (!draftLayout[key]) draftLayout[key] = { x: 400, y: 300, size, color };
-            draftLayout[key].size = size;
-            draftLayout[key].color = color;
-            renderEditorCanvas();
-        }
-
-        function resetEditorPositions() {
-            draftLayout = getDefaultCertLayout();
-            syncEditorControls();
-            renderEditorCanvas();
-        }
-
-        function saveEditorLayout() {
-            const modalEl = document.getElementById('templateEditorModal');
-            const instance = bootstrap.Modal.getInstance(modalEl);
-            if (instance) instance.hide();
-            showToast('Template placement saved!', 'success');
-        }
-
-        function renderEditorCanvas() {
-            const canvas = document.getElementById('template-editor-canvas');
-            if (!canvas || !draftTemplateBg) return;
-            const ctx = canvas.getContext('2d');
-            const img = new Image();
-            img.onload = function() {
-                canvas.width = img.naturalWidth || 800;
-                canvas.height = img.naturalHeight || 550;
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-                const scale = canvas.width / 800;
-                const { studentName, rank, dateVal, sigText } = getEditorValuesFromInputs();
-
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-
-                const nPos = draftLayout.name;
-                ctx.fillStyle = nPos.color;
-                ctx.font = `bold ${Math.round(nPos.size * scale)}px 'Cinzel', serif`;
-                ctx.fillText(studentName, nPos.x * scale, nPos.y * scale);
-
-                if (rank) {
-                    const rPos = draftLayout.rank;
-                    ctx.fillStyle = rPos.color;
-                    ctx.font = `bold ${Math.round(rPos.size * scale)}px 'Plus Jakarta Sans', sans-serif`;
-                    ctx.fillText(rank, rPos.x * scale, rPos.y * scale);
-                }
-
-                if (dateVal) {
-                    const dPos = draftLayout.date;
-                    ctx.fillStyle = dPos.color;
-                    ctx.font = `600 ${Math.round(dPos.size * scale)}px 'Plus Jakarta Sans', sans-serif`;
-                    ctx.fillText(dateVal, dPos.x * scale, dPos.y * scale);
-                }
-
-                const sPos = draftLayout.signature;
-                if (draftSigImage) {
-                    const sigImg = new Image();
-                    sigImg.onload = function() {
-                        const w = Math.round(140 * scale);
-                        const h = Math.round(55 * scale);
-                        ctx.drawImage(sigImg, (sPos.x * scale) - w / 2, (sPos.y * scale) - h / 2, w, h);
-                    };
-                    sigImg.src = draftSigImage;
-                } else if (sigText) {
-                    ctx.fillStyle = sPos.color;
-                    ctx.font = `italic bold ${Math.round(sPos.size * scale)}px 'Cinzel', serif`;
-                    ctx.fillText(sigText, sPos.x * scale, sPos.y * scale);
-                }
-            };
-            img.src = draftTemplateBg;
-        }
-
-        function setupEditorCanvasDragging() {
-            const canvas = document.getElementById('template-editor-canvas');
-            if (!canvas) return;
-
-            const toBaseCoords = (clientX, clientY) => {
-                const rect = canvas.getBoundingClientRect();
-                const normX = (clientX - rect.left) / rect.width;
-                const normY = (clientY - rect.top) / rect.height;
-                return { x: Math.round(normX * 800), y: Math.round(normY * 550) };
-            };
-
-            canvas.addEventListener('pointerdown', function(e) {
-                if (!draftTemplateBg) return;
-                draggingElementKey = document.getElementById('editor-active-field')?.value || 'name';
-                const pt = toBaseCoords(e.clientX, e.clientY);
-                draftLayout[draggingElementKey].x = pt.x;
-                draftLayout[draggingElementKey].y = pt.y;
-                renderEditorCanvas();
-            });
-
-            canvas.addEventListener('pointermove', function(e) {
-                if (!draggingElementKey || !draftTemplateBg) return;
-                const pt = toBaseCoords(e.clientX, e.clientY);
-                draftLayout[draggingElementKey].x = pt.x;
-                draftLayout[draggingElementKey].y = pt.y;
-                renderEditorCanvas();
-            });
-
-            window.addEventListener('pointerup', function() {
-                draggingElementKey = null;
-            });
-        }
-
-        function showToast(message, type = 'primary') {
-            const toastEl = document.getElementById('liveToast');
-            const toastMsg = document.getElementById('toastMessage');
-            toastEl.className = `toast align-items-center text-white bg-${type === 'error' ? 'danger' : type === 'info' ? 'info' : 'success'} border-0 rounded-4 shadow`;
-            toastMsg.innerText = message;
-            const toast = new bootstrap.Toast(toastEl);
-            toast.show();
-        }
-
-        function triggerGoogleAccountSheet() {
-            new bootstrap.Modal(document.getElementById('googleSheetModal')).show();
-        }
-
-        function selectGoogleAccount(email, name) {
-            bootstrap.Modal.getInstance(document.getElementById('googleSheetModal')).hide();
-            loginOrCreateUser(email, name);
-        }
-
-        function selectCustomGoogleAccount() {
-            const email = document.getElementById('custom-google-email').value.trim().toLowerCase();
-            if (!email || !email.includes('@')) {
-                showToast('Please enter a valid Gmail address', 'error');
-                return;
-            }
-            bootstrap.Modal.getInstance(document.getElementById('googleSheetModal')).hide();
-            loginOrCreateUser(email, email.split('@')[0].toUpperCase());
-        }
-
-        function loginOrCreateUser(email, name) {
-            let user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
-            if (!user) {
-                user = {
-                    name: name || email.split('@')[0],
-                    email: email.toLowerCase(),
-                    roll: email.toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase() ? 'ADMIN-01' : 'STUDENT-' + Math.floor(1000 + Math.random() * 9000),
-                    googleVerified: true
-                };
-                users.push(user);
-                localStorage.setItem('es_users', JSON.stringify(users));
-            } else {
-                user.googleVerified = true;
-                if (name && (!user.name || user.name === user.email.split('@')[0].toUpperCase())) {
-                    user.name = name;
-                }
-                localStorage.setItem('es_users', JSON.stringify(users));
-            }
-
-            currentUser = user;
-            localStorage.setItem('es_current_user', JSON.stringify(currentUser));
-            showToast(`Verified Google Sign-In: ${currentUser.email}`, 'success');
-            renderDashboard();
-        }
-
-        function togglePass(inputId, iconId) {
-            const input = document.getElementById(inputId);
-            const icon = document.getElementById(iconId);
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.className = 'fa-regular fa-eye';
-            } else {
-                input.type = 'password';
-                icon.className = 'fa-regular fa-eye-slash';
-            }
-        }
-
-        function toggleAuthView() {
-            const regGraphic = document.getElementById('register-header-graphic');
-            const titleBlock = document.getElementById('portal-title-block');
-            const forgotPass = document.getElementById('forgot-pass-wrapper');
-            const divider = document.getElementById('auth-divider');
-            const switchBtn = document.getElementById('auth-switch-btn');
-
-            if (currentAuthMode === 'login') {
-                currentAuthMode = 'register';
-                document.getElementById('login-form').classList.add('d-none');
-                document.getElementById('register-form').classList.remove('d-none');
-
-                regGraphic.classList.remove('d-none');
-                titleBlock.classList.add('d-none');
-                forgotPass.classList.add('d-none');
-                divider.classList.add('d-none');
-
-                switchBtn.innerText = "Already have an account? Sign In";
-            } else {
-                currentAuthMode = 'login';
-                document.getElementById('register-form').classList.add('d-none');
-                document.getElementById('login-form').classList.remove('d-none');
-
-                regGraphic.classList.add('d-none');
-                titleBlock.classList.remove('d-none');
-                forgotPass.classList.remove('d-none');
-                divider.classList.remove('d-none');
-
-                switchBtn.innerText = "Don't have an account? Register";
-            }
-        }
-
-        document.getElementById('login-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const email = document.getElementById('login-email').value.trim().toLowerCase();
-            const pass = document.getElementById('login-password').value;
-
-            let user = users.find(u => u.email.toLowerCase() === email);
-
-            if (email === MASTER_ADMIN_EMAIL.toLowerCase()) {
-                if (!user) {
-                    user = { name: 'Master Admin', email: MASTER_ADMIN_EMAIL, roll: 'ADMIN-01', pass: pass, googleVerified: true };
-                    users.push(user);
-                    localStorage.setItem('es_users', JSON.stringify(users));
-                }
-                currentUser = user;
-                localStorage.setItem('es_current_user', JSON.stringify(currentUser));
-                showToast('Master Admin Authenticated!', 'success');
-                renderDashboard();
-                return;
-            }
-
-            if (!user) {
-                showToast('Account not found. Please click Register to create a password.', 'error');
-                return;
-            }
-
-            if (user.pass && user.pass !== pass) {
-                showToast('Incorrect password!', 'error');
-                return;
-            }
-
-            currentUser = user;
-            localStorage.setItem('es_current_user', JSON.stringify(currentUser));
-            showToast('Signed in successfully!', 'success');
-            renderDashboard();
+    async function pullFromDrive(showMsg = false) {
+      const url = getDriveSyncUrl();
+      if (!url) {
+        setSyncStatus("Local Mode", "bg-secondary");
+        if (showMsg) notify("Tap 'Sync URL' to paste your Google Apps Script /exec URL for cross-device sync.", "info");
+        return;
+      }
+      try {
+        setSyncStatus("Syncing...", "bg-info text-dark");
+        const sep = url.includes("?") ? "&" : "?";
+        const resp = await fetch(`${url}${sep}t=${Date.now()}`, {
+          method: "GET",
+          redirect: "follow"
         });
+        const data = await resp.json();
+        if (data && data.ok && data.data) {
+          applyDrivePayload(data.data);
+          setSyncStatus("Drive Synced", "bg-success");
+          if (currentUser) renderCurrentTab();
+          if (showMsg) notify(`Synced latest data from ${DRIVE_OWNER_ACCOUNT}'s Google Drive.`, "success");
+        } else {
+          setSyncStatus("Sync Warning", "bg-warning text-dark");
+          if (showMsg) notify("Could not sync with Google Drive.", "error");
+        }
+      } catch (_) {
+        setSyncStatus("Offline Cache", "bg-warning text-dark");
+        if (showMsg) notify("Network unavailable; showing cached data.", "error");
+      }
+    }
 
-        document.getElementById('register-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const email = document.getElementById('reg-email').value.trim().toLowerCase();
-            const pass = document.getElementById('reg-password').value;
-            const confirmPass = document.getElementById('reg-confirm-password').value;
+    function applyDrivePayload(cloud) {
+      if (Array.isArray(cloud.events)) eventsList = cloud.events;
+      if (Array.isArray(cloud.passes)) passesList = cloud.passes;
+      else if (Array.isArray(cloud.tickets)) passesList = cloud.tickets;
+      if (Array.isArray(cloud.certificates)) certsList = cloud.certificates;
+      saveLocal();
+    }
 
-            if (pass !== confirmPass) {
-                showToast('Passwords do not match!', 'error');
-                return;
-            }
+    function isAdminUser() {
+      return Boolean(currentUser && String(currentUser.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    }
 
-            let existingUser = users.find(u => u.email.toLowerCase() === email);
-            if (existingUser) {
-                showToast('An account with this email already exists. Please Sign In.', 'error');
-                return;
-            }
+    function signInUser() {
+      const inputVal = document.getElementById("login-identity").value.trim();
+      const dept = document.getElementById("login-dept").value;
+      if (!inputVal) {
+        notify("Please enter an email or name.", "error");
+        return;
+      }
 
-            const newUser = {
-                name: email.split('@')[0].toUpperCase(),
-                email: email,
-                pass: pass,
-                roll: 'STUDENT-' + Math.floor(1000 + Math.random() * 9000),
-                googleVerified: true
-            };
+      const email = inputVal.includes("@")
+        ? inputVal.toLowerCase()
+        : `${inputVal.toLowerCase().replace(/\s+/g, "")}@ggi.edu`;
+      const isAdmin = email === ADMIN_EMAIL.toLowerCase();
+      const name = isAdmin
+        ? "Admin"
+        : inputVal.split("@")[0].replace(/^\w/, ch => ch.toUpperCase());
 
-            users.push(newUser);
-            localStorage.setItem('es_users', JSON.stringify(users));
+      currentUser = {
+        email,
+        name,
+        roll: isAdmin ? "ADMIN-01" : `BCA-${Math.floor(1000 + Math.random() * 9000)}`,
+        dept
+      };
+      saveLocal();
+      openAppView();
+      pullFromDrive(false);
+    }
 
-            currentUser = newUser;
-            localStorage.setItem('es_current_user', JSON.stringify(currentUser));
-            showToast('Student account created & password saved!', 'success');
-            renderDashboard();
-        });
+    function signInAdmin() {
+      document.getElementById("login-identity").value = ADMIN_EMAIL;
+      signInUser();
+    }
 
-        function logout() {
-            stopNativeCamera();
-            currentUser = null;
-            localStorage.removeItem('es_current_user');
-            renderAuthScreen();
-            showToast('Logged out.', 'info');
+    function logoutUser() {
+      stopCamera();
+      currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.user);
+      document.getElementById("app-view").classList.add("d-none");
+      document.getElementById("login-view").classList.remove("d-none");
+    }
+
+    function openAppView() {
+      document.getElementById("login-view").classList.add("d-none");
+      document.getElementById("app-view").classList.remove("d-none");
+
+      document.getElementById("session-name").textContent = `Welcome, ${currentUser.name}`;
+      document.getElementById("session-meta").textContent = isAdminUser()
+        ? `Admin • ${currentUser.email}`
+        : `${currentUser.email} • Roll: ${currentUser.roll} • ${currentUser.dept}`;
+
+      document.getElementById("admin-panel").classList.toggle("d-none", !isAdminUser());
+      updateBadges();
+      renderCurrentTab();
+    }
+
+    function getUserPasses() {
+      if (isAdminUser()) return passesList;
+      const email = String(currentUser?.email || "").toLowerCase();
+      return passesList.filter(p => String(p.userEmail || "").toLowerCase() === email);
+    }
+
+    function getUserCertificates() {
+      if (isAdminUser()) return certsList;
+      const email = String(currentUser?.email || "").trim().toLowerCase();
+      const roll = String(currentUser?.roll || "").trim().toLowerCase();
+      const name = String(currentUser?.name || "").trim().toLowerCase();
+
+      return certsList.filter(c => {
+        const rec = String(c.recipient || "").trim().toLowerCase();
+        const sName = String(c.studentName || "").trim().toLowerCase();
+        return (email && rec === email) ||
+               (roll && rec === roll) ||
+               (name && (rec === name || sName === name));
+      });
+    }
+
+    function updateBadges() {
+      document.getElementById("badge-events").textContent = eventsList.length;
+      document.getElementById("badge-passes").textContent = getUserPasses().length;
+      document.getElementById("badge-certs").textContent = getUserCertificates().length;
+    }
+
+    function setActiveTab(tab) {
+      if (currentTab === "gate" && tab !== "gate") {
+        stopCamera();
+      }
+      currentTab = tab;
+      ["events", "passes", "certs", "gate"].forEach(name => {
+        const btn = document.getElementById(`nav-${name}`);
+        if (name === tab) {
+          btn.classList.remove("btn-outline-primary");
+          btn.classList.add("btn-es");
+        } else {
+          btn.classList.remove("btn-es");
+          btn.classList.add("btn-outline-primary");
+        }
+      });
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      updateBadges();
+      if (currentTab === "events") renderEventsTab();
+      else if (currentTab === "passes") renderPassesTab();
+      else if (currentTab === "certs") renderCertsTab();
+      else renderGateTab();
+    }
+
+    async function publishEvent() {
+      if (!isAdminUser()) return;
+      const title = document.getElementById("new-evt-title").value.trim();
+      const date = document.getElementById("new-evt-date").value.trim();
+      const fee = parseInt(document.getElementById("new-evt-fee").value, 10) || 0;
+      const description = document.getElementById("new-evt-desc").value.trim() || "Campus event at GGI.";
+
+      if (!title || !date) {
+        notify("Please enter both event title and date.", "error");
+        return;
+      }
+
+      const evt = {
+        id: "evt_" + Date.now(),
+        title,
+        date,
+        fee,
+        description
+      };
+      eventsList.push(evt);
+      document.getElementById("new-evt-title").value = "";
+      document.getElementById("new-evt-date").value = "";
+      document.getElementById("new-evt-fee").value = "";
+      document.getElementById("new-evt-desc").value = "";
+
+      renderEventsTab();
+      await pushToDrive({ action: "upsert_event", event: evt });
+      notify("Event published.", "success");
+    }
+
+    async function deleteEvent(eventId) {
+      if (!isAdminUser()) return;
+      eventsList = eventsList.filter(e => e.id !== eventId);
+      renderEventsTab();
+      await pushToDrive({ action: "delete_event", eventId });
+      notify("Event deleted.", "info");
+    }
+
+    function renderEventsTab() {
+      const panel = document.getElementById("tab-panel");
+      if (!eventsList.length) {
+        panel.innerHTML = `<div class="es-card p-4 text-center text-muted">No events available right now.</div>`;
+        return;
+      }
+
+      panel.innerHTML = eventsList.map(evt => {
+        const claimed = currentUser && passesList.some(
+          p => p.eventId === evt.id && String(p.userEmail || "").toLowerCase() === String(currentUser.email || "").toLowerCase()
+        );
+
+        const actionControl = isAdminUser()
+          ? `<button class="btn btn-sm btn-outline-danger" onclick="deleteEvent('${esc(evt.id)}')">Delete</button>`
+          : `<button class="btn btn-sm btn-es" ${claimed ? "disabled" : ""} onclick="bookPass('${esc(evt.id)}')">
+               ${claimed ? "Pass Booked" : "Get Pass"}
+             </button>`;
+
+        return `
+          <div class="es-card p-3 mb-3">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <div>
+                <h6 class="fw-bold mb-1">${esc(evt.title)}</h6>
+                <div class="small text-muted mb-2">Date: ${esc(evt.date)} • ${evt.fee === 0 ? "FREE" : "₹" + esc(evt.fee)}</div>
+              </div>
+              ${actionControl}
+            </div>
+            <p class="small mb-0">${esc(evt.description)}</p>
+          </div>`;
+      }).join("");
+    }
+
+    async function bookPass(eventId) {
+      if (!currentUser) return;
+      const hash = "ES-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      const passObj = {
+        id: "pass_" + Date.now(),
+        hash,
+        eventId,
+        userEmail: currentUser.email,
+        userName: currentUser.name,
+        userRoll: currentUser.roll,
+        dept: currentUser.dept,
+        status: "VALID"
+      };
+      passesList.push(passObj);
+      renderEventsTab();
+      await pushToDrive({ action: "upsert_ticket", ticket: passObj });
+      notify(`Pass ${hash} created.`, "success");
+    }
+
+    function renderPassesTab() {
+      const panel = document.getElementById("tab-panel");
+      const list = getUserPasses();
+      if (!list.length) {
+        panel.innerHTML = `<div class="es-card p-4 text-center text-muted">No passes booked yet.</div>`;
+        return;
+      }
+
+      panel.innerHTML = list.map(p => {
+        const evt = eventsList.find(e => e.id === p.eventId);
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(p.hash)}`;
+        const statusBadge = p.status === "USED" ? "bg-secondary" : "bg-success";
+
+        return `
+          <div class="es-card p-3 mb-3 d-flex justify-content-between align-items-center gap-2">
+            <div>
+              <div class="fw-bold">${esc(evt ? evt.title : "Campus Event")} <span class="badge ${statusBadge}">${esc(p.status)}</span></div>
+              <div class="small text-muted">${esc(p.userName)} • Roll: ${esc(p.userRoll)} • ${esc(p.dept || "")}</div>
+              <div class="small fw-bold text-primary mt-1">${esc(p.hash)}</div>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" onclick="showPassQr('${esc(p.hash)}', '${esc(qrSrc)}', '${esc(p.userName + " • " + p.userRoll)}')">
+              QR Code
+            </button>
+          </div>`;
+      }).join("");
+    }
+
+    function showPassQr(hash, imgUrl, info) {
+      document.getElementById("qr-modal-heading").textContent = hash;
+      document.getElementById("qr-modal-image").src = imgUrl;
+      document.getElementById("qr-modal-code").textContent = hash;
+      document.getElementById("qr-modal-info").textContent = info;
+      new bootstrap.Modal(document.getElementById("qrPassModal")).show();
+    }
+
+    async function awardCertificate() {
+      if (!isAdminUser()) return;
+      const recipient = document.getElementById("cert-match-key").value.trim();
+      const studentName = document.getElementById("cert-full-name").value.trim();
+      const rank = document.getElementById("cert-position").value;
+
+      if (!recipient && !studentName) {
+        notify("Enter student email, roll number, or name.", "error");
+        return;
+      }
+
+      const cert = {
+        id: "cert_" + Date.now(),
+        recipient: recipient || studentName,
+        studentName: studentName || recipient,
+        rank
+      };
+      certsList.push(cert);
+      document.getElementById("cert-match-key").value = "";
+      document.getElementById("cert-full-name").value = "";
+
+      renderCertsTab();
+      await pushToDrive({ action: "upsert_certificate", certificate: cert });
+      notify("Certificate awarded.", "success");
+    }
+
+    function renderCertsTab() {
+      const panel = document.getElementById("tab-panel");
+      const list = getUserCertificates();
+      if (!list.length) {
+        panel.innerHTML = `<div class="es-card p-4 text-center text-muted">No certificates found for your account.</div>`;
+        return;
+      }
+
+      panel.innerHTML = list.map(c => `
+        <div class="es-card p-3 mb-3">
+          <div class="cert-preview">
+            <div class="text-uppercase small fw-bold text-muted">Certificate of Achievement • GGI</div>
+            <div class="fs-5 fw-bold mt-1">${esc(c.studentName)}</div>
+            <div class="fw-semibold text-primary">${esc(c.rank)}</div>
+            <div class="small text-muted mt-1">Assigned to: ${esc(c.recipient)}</div>
+          </div>
+        </div>`).join("");
+    }
+
+    function renderGateTab() {
+      const panel = document.getElementById("tab-panel");
+      panel.innerHTML = `
+        <div class="es-card p-3 mb-3">
+          <h6 class="fw-bold mb-2">Gate Pass Validator (Live QR Scan)</h6>
+          <div class="camera-box mb-3">
+            <video id="gate-video" autoplay playsinline muted class="d-none"></video>
+            <canvas id="gate-canvas" class="d-none"></canvas>
+            <div id="gate-placeholder" class="p-3 text-center small">Camera is off. Start camera to scan QR or enter pass hash below.</div>
+          </div>
+          <div class="d-grid gap-2 mb-3">
+            <button id="btn-cam-toggle" class="btn btn-es fw-semibold" onclick="toggleCamera()">Start Gate Camera</button>
+          </div>
+          <div class="input-group">
+            <input id="gate-hash-input" type="text" class="form-control" placeholder="Enter or scan pass code (e.g. ES-XXXXXX)" />
+            <button class="btn btn-success fw-semibold" onclick="verifyPassCode()">Verify</button>
+          </div>
+          <div id="gate-result" class="mt-3"></div>
+        </div>`;
+    }
+
+    async function toggleCamera() {
+      const video = document.getElementById("gate-video");
+      const placeholder = document.getElementById("gate-placeholder");
+      const btn = document.getElementById("btn-cam-toggle");
+
+      if (cameraStream) {
+        stopCamera();
+        return;
+      }
+
+      if (!window.isSecureContext) {
+        notify("Camera requires HTTPS (or localhost) in the browser.", "error");
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        notify("Camera API is unavailable on this browser.", "error");
+        return;
+      }
+
+      try {
+        btn.disabled = true;
+        btn.textContent = "Opening Camera...";
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } },
+            audio: false
+          });
+        } catch (_) {
+          cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
         }
 
-        function renderAuthScreen() {
-            document.getElementById('auth-container').classList.remove('d-none');
-            document.getElementById('dashboard-container').classList.add('d-none');
-            document.getElementById('portal-title-block').classList.remove('d-none');
+        if (video && placeholder) {
+          video.srcObject = cameraStream;
+          video.classList.remove("d-none");
+          placeholder.classList.add("d-none");
+          await video.play().catch(() => {});
         }
 
-        function renderDashboard() {
-            document.getElementById('auth-container').classList.add('d-none');
-            document.getElementById('dashboard-container').classList.remove('d-none');
-            document.getElementById('portal-title-block').classList.add('d-none');
+        btn.disabled = false;
+        btn.textContent = "Stop Gate Camera";
+        btn.className = "btn btn-danger fw-semibold";
+        startQrFrameLoop();
+      } catch (err) {
+        stopCamera();
+        notify(`Camera blocked or unavailable${err && err.name ? " (" + err.name + ")" : ""}.`, "error");
+      }
+    }
 
-            const isAdmin = currentUser.email.toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase();
-            document.getElementById('dash-user-name').innerText = isAdmin ? "Welcome, Admin" : `Welcome, ${currentUser.name}`;
-            document.getElementById('dash-user-role').innerText = isAdmin ? "Admin Account" : `Roll: ${currentUser.roll}`;
+    function startQrFrameLoop() {
+      stopQrFrameLoop();
+      const resultBox = document.getElementById("gate-result");
+      if (resultBox && !resultBox.innerHTML.trim()) {
+        resultBox.innerHTML = `<div class="alert alert-secondary mb-0 small">Camera active — hold a QR code steady in front of the lens.</div>`;
+      }
 
-            document.getElementById('lbl-tickets-tab').innerText = isAdmin ? "Booked Tickets & Passes" : "My Tickets & Passes";
-            document.getElementById('lbl-certs-tab').innerText = isAdmin ? "Certificates" : "My Certificates";
+      qrScanTimer = setInterval(async () => {
+        const video = document.getElementById("gate-video");
+        const canvas = document.getElementById("gate-canvas");
+        if (!cameraStream || !video || video.readyState < 2) return;
 
-            if (isAdmin) {
-                document.getElementById('admin-panel-btn').classList.remove('d-none');
-                document.getElementById('tab-scanner-item').classList.remove('d-none');
-            } else {
-                document.getElementById('admin-panel-btn').classList.add('d-none');
-                document.getElementById('tab-scanner-item').classList.add('d-none');
-            }
+        const w = video.videoWidth;
+        const h = video.videoHeight;
+        if (!w || !h || !canvas) return;
 
-            renderEventsCatalog();
-            renderMyTickets();
-            renderMyCertificates();
-        }
+        try {
+          let rawValue = "";
 
-        function toggleDarkLight() {
-            const html = document.documentElement;
-            const icon = document.getElementById('theme-icon');
-            if (html.getAttribute('data-bs-theme') === 'dark') {
-                html.setAttribute('data-bs-theme', 'light');
-                icon.className = 'fa-solid fa-moon';
-            } else {
-                html.setAttribute('data-bs-theme', 'dark');
-                icon.className = 'fa-solid fa-sun';
-            }
-        }
-
-        function switchDashboardTab(tab) {
-            ['events', 'tickets', 'certs', 'scanner'].forEach(t => {
-                const el = document.getElementById(`tab-${t}-content`);
-                if (el) el.classList.add('d-none');
-                const btn = document.getElementById(`tab-${t}-btn`);
-                if (btn) {
-                    btn.classList.remove('active', 'bg-ggi-purple', 'text-white');
-                    btn.classList.add('text-secondary');
-                }
+          if (typeof window.jsQR === "function") {
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            ctx.drawImage(video, 0, 0, w, h);
+            const frame = ctx.getImageData(0, 0, w, h);
+            const decoded = window.jsQR(frame.data, frame.width, frame.height, {
+              inversionAttempts: "attemptBoth"
             });
-
-            if (tab !== 'scanner') {
-                stopNativeCamera();
+            if (decoded && decoded.data) {
+              rawValue = decoded.data.trim();
             }
+          }
 
-            document.getElementById(`tab-${tab}-content`).classList.remove('d-none');
-            const activeBtn = document.getElementById(`tab-${tab}-btn`);
-            if (activeBtn) {
-                activeBtn.classList.add('active', 'bg-ggi-purple', 'text-white');
-                activeBtn.classList.remove('text-secondary');
+          if (!rawValue && typeof window.BarcodeDetector === "function") {
+            const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
+            const barcodes = await detector.detect(video);
+            if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+              rawValue = barcodes[0].rawValue.trim();
             }
-        }
+          }
 
-        function renderEventsCatalog() {
-            const container = document.getElementById('tab-events-content');
-            container.innerHTML = '';
-
-            if (events.length === 0) {
-                container.innerHTML = `<div class="col-12 text-center py-5 text-muted small">No events published yet. Use the Admin Panel to create an event.</div>`;
-                return;
+          if (rawValue) {
+            const normalized = rawValue.trim().toUpperCase();
+            const now = Date.now();
+            if (normalized !== lastScannedCode || now - lastScanTime > 2500) {
+              lastScannedCode = normalized;
+              lastScanTime = now;
+              const inputEl = document.getElementById("gate-hash-input");
+              if (inputEl) inputEl.value = normalized;
+              const liveBox = document.getElementById("gate-result");
+              if (liveBox) {
+                liveBox.innerHTML = `<div class="alert alert-info mb-0">Scanned: <strong>${esc(normalized)}</strong> — verifying...</div>`;
+              }
+              await verifyPassCode(normalized);
             }
-
-            events.forEach(evt => {
-                const isClaimed = tickets.some(t => t.eventId === evt.id && t.userEmail.toLowerCase() === currentUser.email.toLowerCase());
-                const isAdmin = currentUser.email.toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase();
-
-                const col = document.createElement('div');
-                col.className = 'col-md-6 col-lg-4';
-                col.innerHTML = `
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden p-3 bg-white position-relative">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <span class="badge ${evt.fee === 0 ? 'bg-success' : 'bg-primary'} font-bold">${evt.fee === 0 ? 'FREE' : '₹' + evt.fee}</span>
-                            <span class="text-muted small"><i class="fa-regular fa-calendar me-1"></i>${evt.date}</span>
-                        </div>
-                        <h5 class="fw-bold text-ggi-dark mb-2">${evt.title}</h5>
-                        <p class="text-muted small flex-grow-1 mb-3">${evt.desc}</p>
-                        
-                        <div class="d-flex flex-column gap-2">
-                            ${isAdmin ? `
-                                <button disabled class="btn btn-secondary opacity-75 fw-bold rounded-3 w-100">
-                                    <i class="fa-solid fa-user-shield me-1"></i> Admin (Manage Only)
-                                </button>
-                                <button onclick="adminDeleteEvent('${evt.id}')" class="btn btn-outline-danger btn-sm fw-bold rounded-3 w-100">
-                                    <i class="fa-solid fa-trash me-1"></i> Delete Event
-                                </button>
-                            ` : `
-                                <button onclick="openStudentRegistrationModal('${evt.id}')" ${isClaimed ? 'disabled' : ''} class="btn ${isClaimed ? 'btn-secondary opacity-50' : 'btn-ggi-purple'} fw-bold rounded-3 w-100">
-                                    ${isClaimed ? 'Pass Claimed' : 'Register Now'}
-                                </button>
-                            `}
-                        </div>
-                    </div>
-                `;
-                container.appendChild(col);
-            });
+          }
+        } catch (err) {
+          console.error("QR scan error:", err);
         }
-
-        function openStudentRegistrationModal(eventId) {
-            pendingRegistrationEventId = eventId;
-            document.getElementById('meta-full-name').value = currentUser.name;
-            document.getElementById('meta-roll-no').value = currentUser.roll;
-            if (currentUser.dept) document.getElementById('meta-dept').value = currentUser.dept;
-            if (currentUser.sem) document.getElementById('meta-sem').value = currentUser.sem;
-            new bootstrap.Modal(document.getElementById('studentDetailModal')).show();
-        }
-
-        document.getElementById('student-meta-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            bootstrap.Modal.getInstance(document.getElementById('studentDetailModal')).hide();
-            
-            currentUser.name = document.getElementById('meta-full-name').value.trim();
-            currentUser.roll = document.getElementById('meta-roll-no').value.trim();
-            currentUser.dept = document.getElementById('meta-dept').value;
-            currentUser.sem = document.getElementById('meta-sem').value;
-            localStorage.setItem('es_current_user', JSON.stringify(currentUser));
-
-            users = users.map(u => u.email.toLowerCase() === currentUser.email.toLowerCase()
-                ? { ...u, name: currentUser.name, roll: currentUser.roll, dept: currentUser.dept, sem: currentUser.sem }
-                : u
-            );
-            localStorage.setItem('es_users', JSON.stringify(users));
-
-            initiateEventCheckout(pendingRegistrationEventId);
-        });
-
-        function initiateEventCheckout(eventId) {
-            selectedPayEvent = events.find(e => e.id === eventId);
-            if (!selectedPayEvent) return;
-
-            if (selectedPayEvent.fee === 0) {
-                confirmPaymentAndIssueTicket();
-                return;
-            }
-
-            document.getElementById('pay-upi-id').innerText = `UPI: ${selectedPayEvent.upi}`;
-            document.getElementById('pay-qr-box').innerHTML = '';
-            new QRCode(document.getElementById('pay-qr-box'), {
-                text: `upi://pay?pa=${selectedPayEvent.upi}&pn=GGI%20Connect&am=${selectedPayEvent.fee}&cu=INR`,
-                width: 140,
-                height: 140
-            });
-
-            const payModal = new bootstrap.Modal(document.getElementById('paymentModal'));
-            payModal.show();
-
-            let secondsLeft = 300;
-            const timerEl = document.getElementById('pay-timer');
-            clearInterval(activePayTimer);
-            activePayTimer = setInterval(() => {
-                let m = Math.floor(secondsLeft / 60);
-                let s = secondsLeft % 60;
-                timerEl.innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
-                if (secondsLeft <= 0) {
-                    clearInterval(activePayTimer);
-                    bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
-                    showToast('Payment window timed out.', 'error');
-                }
-                secondsLeft--;
-            }, 1000);
-        }
-
-        function confirmPaymentAndIssueTicket() {
-            clearInterval(activePayTimer);
-            const ticketHash = 'TICK-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-            
-            tickets.push({
-                id: 'tick-' + Date.now(),
-                hash: ticketHash,
-                eventId: selectedPayEvent.id,
-                userEmail: currentUser.email,
-                userName: currentUser.name,
-                userRoll: currentUser.roll,
-                status: 'VALID',
-                date: new Date().toLocaleDateString()
-            });
-
-            localStorage.setItem('es_tickets', JSON.stringify(tickets));
-
-            const modalEl = document.getElementById('paymentModal');
-            const instance = bootstrap.Modal.getInstance(modalEl);
-            if (instance) instance.hide();
-
-            showToast('Pass issued successfully!', 'success');
-            renderEventsCatalog();
-            renderMyTickets();
-            switchDashboardTab('tickets');
-        }
-
-        function renderMyTickets() {
-            const container = document.getElementById('tab-tickets-content');
-            container.innerHTML = '';
-
-            const isAdmin = currentUser.email.toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase();
-            const displayTickets = isAdmin ? tickets : tickets.filter(t => t.userEmail.toLowerCase() === currentUser.email.toLowerCase());
-
-            if (displayTickets.length === 0) {
-                container.innerHTML = `<div class="text-center py-5 text-muted small">${isAdmin ? 'No booked tickets or passes in the system yet.' : "You don't have any event tickets yet."}</div>`;
-                return;
-            }
-
-            displayTickets.forEach(t => {
-                const evt = events.find(e => e.id === t.eventId);
-                if (!evt) return;
-
-                const col = document.createElement('div');
-                col.className = 'col-md-6';
-                col.innerHTML = `
-                    <div class="card border-0 shadow-sm rounded-4 p-3 bg-white d-flex flex-row justify-content-between align-items-center">
-                        <div>
-                            <span class="badge ${t.status === 'VALID' ? 'bg-success' : 'bg-danger'} mb-1">${t.status}</span>
-                            <h6 class="fw-bold text-ggi-dark mb-1">${evt.title}</h6>
-                            <p class="text-muted small m-0"><i class="fa-regular fa-calendar me-1"></i>${evt.date} | <span class="fw-semibold text-dark">${t.userName || t.userEmail}</span></p>
-                            <span class="font-monospace small text-primary fw-bold">${t.hash}</span>
-                        </div>
-                        <button onclick="showTicketQR('${t.hash}', '${evt.title}')" class="btn btn-light rounded-3 text-ggi-purple p-3">
-                            <i class="fa-solid fa-qrcode fa-2x"></i>
-                        </button>
-                    </div>
-                `;
-                container.appendChild(col);
-            });
-        }
-
-        function showTicketQR(hash, title) {
-            document.getElementById('ticketModalTitle').innerText = title;
-            document.getElementById('ticket-modal-hash').innerText = hash;
-            document.getElementById('ticket-modal-qr').innerHTML = '';
-
-            new QRCode(document.getElementById('ticket-modal-qr'), {
-                text: JSON.stringify({ hash }),
-                width: 160,
-                height: 160
-            });
-
-            new bootstrap.Modal(document.getElementById('ticketModal')).show();
-        }
-
-        function renderMyCertificates() {
-            const wrapper = document.getElementById('certs-list-wrapper');
-            wrapper.innerHTML = '';
-
-            const isAdmin = currentUser.email.toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase();
-            const myEmail = (currentUser.email || '').trim().toLowerCase();
-            const myRoll = (currentUser.roll || '').trim().toLowerCase();
-            const myName = (currentUser.name || '').trim().toLowerCase();
-
-            const myCerts = isAdmin
-                ? certificates
-                : certificates.filter(c => {
-                    const target = (c.userEmail || '').trim().toLowerCase();
-                    const certStudentName = (c.studentName || '').trim().toLowerCase();
-                    return (
-                        (myEmail && target === myEmail) ||
-                        (myRoll && target === myRoll) ||
-                        (myName && (target === myName || certStudentName === myName))
-                    );
-                });
-
-            if (myCerts.length === 0) {
-                wrapper.innerHTML = `<div class="text-center py-5 text-muted small">${isAdmin ? 'No certificates issued in system yet.' : 'No certificates or awards awarded to your email/roll/name yet.'}</div>`;
-                return;
-            }
-
-            myCerts.forEach(cert => {
-                const card = document.createElement('div');
-                card.className = "bg-white p-4 rounded-4 shadow-sm border d-flex flex-column align-items-center gap-3";
-                
-                const canvasId = `cert-canvas-${cert.id}`;
-
-                card.innerHTML = `
-                    <div class="w-100 d-flex justify-content-between align-items-center flex-wrap gap-2">
-                        <div>
-                            <h5 class="fw-bold text-ggi-dark m-0">${cert.studentName || cert.userEmail.split('@')[0]}</h5>
-                            <span class="text-muted extra-small">Recipient: ${cert.userEmail}</span>
-                        </div>
-                        <span class="badge bg-ggi-purple text-white">${cert.rank}</span>
-                    </div>
-
-                    <div class="cert-canvas-container w-100 d-flex justify-content-center">
-                        <canvas id="${canvasId}" width="800" height="550"></canvas>
-                    </div>
-
-                    <button onclick="downloadCertCanvas('${canvasId}', '${cert.studentName || 'Certificate'}')" class="btn btn-success fw-bold rounded-3">
-                        <i class="fa-solid fa-download me-1"></i> Download Certificate PNG
-                    </button>
-                `;
-                wrapper.appendChild(card);
-
-                setTimeout(() => renderCertToCanvas(canvasId, cert), 100);
-            });
-        }
-
-        function renderCertToCanvas(canvasId, cert) {
-            const canvas = document.getElementById(canvasId);
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            const displayName = (cert.studentName || cert.userEmail.split('@')[0]).trim();
-            const layout = cert.layout || getDefaultCertLayout();
-
-            if (cert.bgImage) {
-                const img = new Image();
-                img.onload = function() {
-                    canvas.width = img.naturalWidth || 800;
-                    canvas.height = img.naturalHeight || 550;
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-                    const scale = canvas.width / 800;
-                    ctx.textAlign = "center";
-                    ctx.textBaseline = "middle";
-
-                    const nPos = layout.name;
-                    ctx.fillStyle = nPos.color || "#1E2338";
-                    ctx.font = `bold ${Math.round((nPos.size || 30) * scale)}px 'Cinzel', serif`;
-                    ctx.fillText(displayName, (nPos.x || 400) * scale, (nPos.y || 275) * scale);
-
-                    if (cert.rank) {
-                        const rPos = layout.rank;
-                        ctx.fillStyle = rPos.color || "#0055A5";
-                        ctx.font = `bold ${Math.round((rPos.size || 20) * scale)}px 'Plus Jakarta Sans', sans-serif`;
-                        ctx.fillText(cert.rank, (rPos.x || 400) * scale, (rPos.y || 350) * scale);
-                    }
-
-                    if (cert.dateText) {
-                        const dPos = layout.date;
-                        ctx.fillStyle = dPos.color || "#334155";
-                        ctx.font = `600 ${Math.round((dPos.size || 16) * scale)}px 'Plus Jakarta Sans', sans-serif`;
-                        ctx.fillText(cert.dateText, (dPos.x || 200) * scale, (dPos.y || 460) * scale);
-                    }
-
-                    const sPos = layout.signature;
-                    if (cert.sigImage) {
-                        const sigImg = new Image();
-                        sigImg.onload = function() {
-                            const w = Math.round(140 * scale);
-                            const h = Math.round(55 * scale);
-                            ctx.drawImage(sigImg, ((sPos.x || 600) * scale) - w / 2, ((sPos.y || 460) * scale) - h / 2, w, h);
-                        };
-                        sigImg.src = cert.sigImage;
-                    } else if (cert.sigText) {
-                        ctx.fillStyle = sPos.color || "#1E2338";
-                        ctx.font = `italic bold ${Math.round((sPos.size || 18) * scale)}px 'Cinzel', serif`;
-                        ctx.fillText(cert.sigText, (sPos.x || 600) * scale, (sPos.y || 460) * scale);
-                    }
-                };
-                img.src = cert.bgImage;
-            } else {
-                canvas.width = 800;
-                canvas.height = 550;
-                ctx.fillStyle = "#ffffff";
-                ctx.fillRect(0, 0, 800, 550);
-
-                ctx.strokeStyle = "#0055A5";
-                ctx.lineWidth = 10;
-                ctx.strokeRect(20, 20, 760, 510);
-
-                ctx.strokeStyle = "#5D52D2";
-                ctx.lineWidth = 2;
-                ctx.strokeRect(30, 30, 740, 490);
-
-                ctx.textAlign = "center";
-                ctx.textBaseline = "middle";
-
-                ctx.fillStyle = "#1E2338";
-                ctx.font = "bold 32px 'Cinzel', serif";
-                ctx.fillText(displayName, 400, 260);
-
-                if (cert.rank) {
-                    ctx.fillStyle = "#E31B23";
-                    ctx.font = "bold 20px 'Plus Jakarta Sans', sans-serif";
-                    ctx.fillText(cert.rank, 400, 325);
-                }
-
-                if (cert.dateText) {
-                    ctx.fillStyle = "#334155";
-                    ctx.font = "15px 'Plus Jakarta Sans', sans-serif";
-                    ctx.fillText(cert.dateText, 200, 460);
-                }
-
-                if (cert.sigText) {
-                    ctx.fillStyle = "#1E2338";
-                    ctx.font = "italic bold 18px 'Cinzel', serif";
-                    ctx.fillText(cert.sigText, 600, 460);
-                }
-            }
-        }
-
-        function downloadCertCanvas(canvasId, title) {
-            const canvas = document.getElementById(canvasId);
-            const link = document.createElement('a');
-            link.download = `${title.replace(/\s+/g, '_')}_Certificate.png`;
-            link.href = canvas.toDataURL();
-            link.click();
-        }
-
-        async function toggleNativeCamera() {
-            const videoEl = document.getElementById('gate-video-stream');
-            const placeholder = document.getElementById('camera-placeholder');
-            const btn = document.getElementById('camera-toggle-btn');
-
-            if (isCameraActive) {
-                stopNativeCamera();
-                return;
-            }
-
-            try {
-                btn.innerText = "Requesting Camera Access...";
-                btn.disabled = true;
-
-                mediaStream = await navigator.mediaDevices.getUserMedia({ 
-                    video: { facingMode: "environment" }, 
-                    audio: false 
-                });
-
-                videoEl.srcObject = mediaStream;
-                videoEl.classList.remove('d-none');
-                placeholder.classList.add('d-none');
-
-                isCameraActive = true;
-                btn.innerText = "Stop Gate Camera";
-                btn.className = "btn btn-danger fw-bold w-100";
-                btn.disabled = false;
-                showToast("Gate camera active.", "success");
-
-            } catch (err) {
-                console.error("Camera access error:", err);
-                showToast("Camera permission blocked or hardware unavailable.", "error");
-                btn.innerText = "Start Gate Camera";
-                btn.className = "btn btn-primary fw-bold w-100";
-                btn.disabled = false;
-                isCameraActive = false;
-            }
-        }
-
-        function stopNativeCamera() {
-            if (mediaStream) {
-                mediaStream.getTracks().forEach(track => track.stop());
-                mediaStream = null;
-            }
-            isCameraActive = false;
-            const videoEl = document.getElementById('gate-video-stream');
-            const placeholder = document.getElementById('camera-placeholder');
-            const btn = document.getElementById('camera-toggle-btn');
-
-            if (videoEl) videoEl.classList.add('d-none');
-            if (placeholder) placeholder.classList.remove('d-none');
-            if (btn) {
-                btn.innerText = "Start Gate Camera";
-                btn.className = "btn btn-primary fw-bold w-100";
-            }
-        }
-
-        function verifyManualHash() {
-            const hash = document.getElementById('manual-hash-input').value.trim().toUpperCase();
-            if (!hash) {
-                showToast('Please enter hash code!', 'error');
-                return;
-            }
-            validateTicketHash(hash);
-        }
-
-        function validateTicketHash(hash) {
-            const ticket = tickets.find(t => t.hash === hash);
-            const resultBox = document.getElementById('hash-result-box');
-            resultBox.classList.remove('d-none');
-
-            if (!ticket) {
-                resultBox.className = "mt-4 p-3 rounded-3 border bg-danger text-white";
-                resultBox.innerHTML = `<strong>INVALID PASS!</strong> No ticket found matching hash ${hash}.`;
-                showToast('Invalid Pass!', 'error');
-                return;
-            }
-
-            if (ticket.status === 'USED') {
-                resultBox.className = "mt-4 p-3 rounded-3 border bg-warning text-dark";
-                resultBox.innerHTML = `<strong>ALREADY USED!</strong> Pass ${hash} was previously checked-in.`;
-                showToast('Pass Already Used!', 'error');
-                return;
-            }
-
-            ticket.status = 'USED';
-            localStorage.setItem('es_tickets', JSON.stringify(tickets));
-
-            const evt = events.find(e => e.id === ticket.eventId);
-            resultBox.className = "mt-4 p-3 rounded-3 border bg-success text-white";
-            resultBox.innerHTML = `
-                <h6 class="fw-bold mb-1"><i class="fa-solid fa-circle-check me-1"></i> ADMISSION GRANTED!</h6>
-                <p class="m-0 small">Student: ${ticket.userName || ticket.userEmail}</p>
-                <p class="m-0 small">Event: ${evt ? evt.title : 'Campus Event'}</p>
-            `;
-            showToast('Check-In Successful!', 'success');
-            renderMyTickets();
-        }
-
-        function openAdminPanel() {
-            new bootstrap.Offcanvas(document.getElementById('adminDrawer')).show();
-        }
-
-        function adminPublishEvent() {
-            const title = document.getElementById('adm-evt-title').value.trim();
-            const desc = document.getElementById('adm-evt-desc').value.trim();
-            const date = document.getElementById('adm-evt-date').value;
-            const fee = document.getElementById('adm-evt-fee').value;
-            const upi = document.getElementById('adm-evt-upi').value || 'ggi@upi';
-
-            if (!title || !date) {
-                showToast('Please specify title and date!', 'error');
-                return;
-            }
-
-            events.push({
-                id: 'evt-' + Date.now(),
-                title, desc, date, fee: Number(fee || 0), upi
-            });
-
-            localStorage.setItem('es_events', JSON.stringify(events));
-            showToast('Event published successfully!', 'success');
-            renderEventsCatalog();
-        }
-
-        function adminDeleteEvent(eventId) {
-            events = events.filter(e => e.id !== eventId);
-            localStorage.setItem('es_events', JSON.stringify(events));
-            showToast('Event deleted.', 'info');
-            renderEventsCatalog();
-        }
-
-        function adminIssueCertificate() {
-            const email = document.getElementById('adm-cert-email').value.trim().toLowerCase();
-            const studentName = document.getElementById('adm-cert-student-name').value.trim();
-            const rank = document.getElementById('adm-cert-rank').value;
-            const dateText = document.getElementById('adm-cert-date').value.trim();
-            const sigText = document.getElementById('adm-cert-sig-text').value.trim();
-
-            if (!email && !studentName) {
-                showToast('Recipient student email, roll, or name is required!', 'error');
-                return;
-            }
-
-            const matchedUser = users.find(u =>
-                (email && (u.email.toLowerCase() === email || (u.roll || '').toLowerCase() === email)) ||
-                (studentName && (u.name || '').toLowerCase() === studentName.toLowerCase())
-            );
-            const resolvedEmail = email || (matchedUser ? matchedUser.email : studentName);
-            const resolvedName = studentName || (matchedUser ? matchedUser.name : email.split('@')[0]);
-
-            certificates.push({
-                id: 'cert-' + Date.now(),
-                userEmail: resolvedEmail,
-                studentName: resolvedName,
-                rank,
-                dateText,
-                sigText,
-                sigImage: draftSigImage,
-                bgImage: draftTemplateBg,
-                layout: JSON.parse(JSON.stringify(draftLayout)),
-                date: new Date().toLocaleDateString()
-            });
-            localStorage.setItem('es_certificates', JSON.stringify(certificates));
-
-            draftTemplateBg = null;
-            draftSigImage = null;
-            draftLayout = getDefaultCertLayout();
-            document.getElementById('adm-open-editor-btn')?.classList.add('d-none');
-
-            showToast('Certificate awarded successfully!', 'success');
-            renderMyCertificates();
-        }
-
-        function adminResetDatabase() {
-            if (confirm('Reset database to default state? All local passes and certificates will be cleared.')) {
-                localStorage.clear();
-                events = defaultEventsList;
-                tickets = [];
-                certificates = [];
-                users = [];
-                localStorage.setItem('es_events', JSON.stringify(events));
-                showToast('Database reset complete.', 'info');
-                renderEventsCatalog();
-            }
-        }
-    </script>
+      }, 250);
+    }
+
+    function stopQrFrameLoop() {
+      if (qrScanTimer) {
+        clearInterval(qrScanTimer);
+        qrScanTimer = null;
+      }
+    }
+
+    function stopCamera() {
+      stopQrFrameLoop();
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+      }
+      const video = document.getElementById("gate-video");
+      const placeholder = document.getElementById("gate-placeholder");
+      const btn = document.getElementById("btn-cam-toggle");
+      if (video) {
+        video.srcObject = null;
+        video.classList.add("d-none");
+      }
+      if (placeholder) placeholder.classList.remove("d-none");
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Start Gate Camera";
+        btn.className = "btn btn-es fw-semibold";
+      }
+    }
+
+    async function verifyPassCode(overrideCode = "") {
+      const rawInput = overrideCode || (document.getElementById("gate-hash-input")?.value || "");
+      const code = String(rawInput).trim().toUpperCase();
+      const resultBox = document.getElementById("gate-result");
+      if (!code || !resultBox) return;
+
+      const idx = passesList.findIndex(p => String(p.hash || "").toUpperCase() === code);
+      if (idx === -1) {
+        resultBox.innerHTML = `<div class="alert alert-danger mb-0">Invalid pass code: <strong>${esc(code)}</strong></div>`;
+        return;
+      }
+
+      const pass = passesList[idx];
+      if (pass.status === "USED") {
+        resultBox.innerHTML = `<div class="alert alert-warning mb-0">Already used: <strong>${esc(pass.userName)}</strong> (${esc(pass.hash)})</div>`;
+        return;
+      }
+
+      pass.status = "USED";
+      passesList[idx] = pass;
+      updateBadges();
+      await pushToDrive({ action: "upsert_ticket", ticket: pass });
+      resultBox.innerHTML = `<div class="alert alert-success mb-0">Valid entry for <strong>${esc(pass.userName)}</strong> (${esc(pass.userRoll)}) • Marked USED</div>`;
+    }
+
+    // Boot
+    updateBadges();
+    if (currentUser) {
+      openAppView();
+    }
+    pullFromDrive(false);
+  </script>
 </body>
 </html>
